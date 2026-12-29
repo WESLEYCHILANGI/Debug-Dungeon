@@ -1,0 +1,40 @@
+{
+ "id": "z12-l05-the-corridor-router",
+ "zone": 12,
+ "order": 5,
+ "type": "missing_rune",
+ "title": "The Corridor Router",
+ "monster": "parse_error_prime",
+ "goal": "Route the request: dispatch to \"/library\" must reach the quiet stacks.",
+ "brief": "A ROUTER is just an array from paths to handlers plus one lookup. Real frameworks (Laravel, Symfony) do exactly this with more polish: match the path, call the handler, 404 when nothing matches.",
+ "code": "<?php\n$routes = [\n    \"/\"        => fn() => \"home hall\",\n    \"/library\" => fn() => \"quiet stacks\",\n];\nfunction dispatch(array $routes, string $path): string {\n    // call the matching handler;\n    // return \"lost corridor\" for unknown paths\n}\necho dispatch($routes, \"/library\");\n",
+ "solution": "<?php\n$routes = [\n    \"/\"        => fn() => \"home hall\",\n    \"/library\" => fn() => \"quiet stacks\",\n];\nfunction dispatch(array $routes, string $path): string {\n    // call the matching handler;\n    // return \"lost corridor\" for unknown paths\n    if (isset($routes[$path])) {\n        return $routes[$path]();\n    }\n    return \"lost corridor\";\n}\necho dispatch($routes, \"/library\");\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "quiet stacks",
+   "desc": "the library route resolves"
+  },
+  {
+   "type": "function",
+   "call": "dispatch([\"/x\" => fn() => \"X marks it\"], \"/x\")",
+   "expected": "X marks it",
+   "desc": "any route table works"
+  },
+  {
+   "type": "function",
+   "call": "dispatch([\"/\" => fn() => \"home\"], \"/nowhere\")",
+   "expected": "lost corridor",
+   "desc": "unknown paths 404 gracefully"
+  }
+ ],
+ "hints": [
+  "Look up $path in $routes; the value is a function to CALL.",
+  "isset($routes[$path]) tells you if the route exists; $routes[$path]() calls it.",
+  "if (isset($routes[$path])) { return $routes[$path](); } return \"lost corridor\";"
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

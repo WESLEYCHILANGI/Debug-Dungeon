@@ -1,0 +1,28 @@
+{
+ "id": "z01-l05-the-miller-s-apostrophe",
+ "zone": 1,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Miller's Apostrophe",
+ "monster": "parsey",
+ "goal": "The mill banner must read: It's harvest day at the mill",
+ "brief": "An apostrophe inside a single-quoted string ENDS the string early. Either escape it as \\' or wrap the whole string in double quotes instead.",
+ "code": "<?php\necho 'It's harvest day at the mill';\n",
+ "solution": "<?php\necho \"It's harvest day at the mill\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "It's harvest day at the mill",
+   "desc": "banner shows the apostrophe correctly"
+  }
+ ],
+ "hints": [
+  "The apostrophe in It's looks exactly like the quote that opened the string...",
+  "PHP thinks the string ends right after the word It.",
+  "Wrap the whole text in \"double quotes\" (or escape the apostrophe as \\')."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

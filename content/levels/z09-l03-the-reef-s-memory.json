@@ -1,0 +1,32 @@
+{
+ "id": "z09-l03-the-reef-s-memory",
+ "zone": 9,
+ "order": 3,
+ "type": "bug_hunt",
+ "title": "The Reef's Memory",
+ "monster": "corruptor",
+ "goal": "Write, then read back: The reef remembers.",
+ "brief": "file_put_contents(name, text) writes a file; file_get_contents(name) reads it back. The name must match EXACTLY — .txt and .text are different files, and reading a missing file is a warning plus false.",
+ "code": "<?php\nfile_put_contents(\"coral.txt\", \"The reef remembers.\");\necho file_get_contents(\"coral.text\");\n",
+ "solution": "<?php\nfile_put_contents(\"coral.txt\", \"The reef remembers.\");\necho file_get_contents(\"coral.txt\");\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The reef remembers.",
+   "desc": "the memory surfaces intact"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no failed-to-open warnings"
+  }
+ ],
+ "hints": [
+  "Warning: failed to open stream. Compare the two filenames.",
+  "You wrote coral.txt but tried to read coral.text.",
+  "Make both names coral.txt."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

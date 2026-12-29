@@ -1,0 +1,32 @@
+{
+ "id": "z06-l05-the-orphaned-golem",
+ "zone": 6,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Orphaned Golem",
+ "monster": "diamond_golem",
+ "goal": "Rocky must inherit his voice: Rocky says: Something stirs...",
+ "brief": "extends makes a class INHERIT everything its parent has. StoneGolem without 'extends Creature' is an orphan — it never receives greet(). Fix the family tree and every golem built from it heals at once.",
+ "code": "<?php\nclass Creature {\n    public function greet() {\n        return \"Something stirs...\";\n    }\n}\nclass StoneGolem {\n    public function name() {\n        return \"Rocky\";\n    }\n}\n$g = new StoneGolem();\necho $g->name() . \" says: \" . $g->greet();\n",
+ "solution": "<?php\nclass Creature {\n    public function greet() {\n        return \"Something stirs...\";\n    }\n}\nclass StoneGolem extends Creature {\n    public function name() {\n        return \"Rocky\";\n    }\n}\n$g = new StoneGolem();\necho $g->name() . \" says: \" . $g->greet();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Rocky says: Something stirs...",
+   "desc": "Rocky inherits the family voice"
+  },
+  {
+   "type": "no_error",
+   "desc": "no undefined-method errors"
+  }
+ ],
+ "hints": [
+  "StoneGolem has no greet() method... but Creature does.",
+  "How does one class inherit another's methods?",
+  "Declare: class StoneGolem extends Creature"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

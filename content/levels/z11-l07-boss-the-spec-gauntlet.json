@@ -1,0 +1,40 @@
+{
+ "id": "z11-l07-boss-the-spec-gauntlet",
+ "zone": 11,
+ "order": 7,
+ "type": "boss",
+ "title": "BOSS: The Spec Gauntlet",
+ "monster": "fatalis",
+ "goal": "Make the whole embedded suite pass: PASS PASS PASS",
+ "brief": "One line, three bugs: the slugifier must lowercase, turn spaces into DASHES, and trim outer whitespace first. The suite below the function is the judge — read the cases like a spec. When all three PASS, the gauntlet falls.",
+ "code": "<?php\n// SPEC: lowercase; spaces become dashes; outer whitespace trimmed.\nfunction slugify(string $title): string {\n    return str_replace(\" \", \"_\", $title);\n}\n\n$checks = [\n    [\"Hello World\", \"hello-world\"],\n    [\"  Summit Trail  \", \"summit-trail\"],\n    [\"PHP\", \"php\"],\n];\nforeach ($checks as [$in, $want]) {\n    echo (slugify($in) === $want ? \"PASS\" : \"FAIL\") . \" \";\n}\n",
+ "solution": "<?php\n// SPEC: lowercase; spaces become dashes; outer whitespace trimmed.\nfunction slugify(string $title): string {\n    return strtolower(str_replace(\" \", \"-\", trim($title)));\n}\n\n$checks = [\n    [\"Hello World\", \"hello-world\"],\n    [\"  Summit Trail  \", \"summit-trail\"],\n    [\"PHP\", \"php\"],\n];\nforeach ($checks as [$in, $want]) {\n    echo (slugify($in) === $want ? \"PASS\" : \"FAIL\") . \" \";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "PASS PASS PASS",
+   "desc": "the full suite passes"
+  },
+  {
+   "type": "function",
+   "call": "slugify(\"Deep Code\")",
+   "expected": "deep-code",
+   "desc": "slugify(\"Deep Code\") — no hardcoding the suite"
+  },
+  {
+   "type": "function",
+   "call": "slugify(\"  A B  \")",
+   "expected": "a-b",
+   "desc": "trims before joining"
+  }
+ ],
+ "hints": [
+  "Three transformations, three bugs: wrong separator, no lowercase, no trim.",
+  "Work inside-out: trim first, then replace spaces with dashes, then lowercase.",
+  "return strtolower(str_replace(\" \", \"-\", trim($title)));"
+ ],
+ "xp": 140,
+ "coins": 60,
+ "choices": [],
+ "correct": -1
+}

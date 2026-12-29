@@ -1,0 +1,38 @@
+{
+ "id": "z06-l09-boss-the-diamond-golem",
+ "zone": 6,
+ "order": 9,
+ "type": "boss",
+ "title": "BOSS: The Diamond Golem",
+ "monster": "diamond_golem",
+ "goal": "Two hearts, one core. Keep BOTH traits and choose the ice: The golem's core: freezing pulse",
+ "brief": "Two traits both define pulse() — PHP refuses to guess and declares a fatal collision. Inside the use block, insteadof settles the duel: IceHeart::pulse insteadof FireHeart; keeps the icy one. The golem must keep both hearts — only the conflict may die.",
+ "code": "<?php\ntrait FireHeart {\n    public function pulse() {\n        return \"burning pulse\";\n    }\n}\ntrait IceHeart {\n    public function pulse() {\n        return \"freezing pulse\";\n    }\n}\nclass DiamondGolem {\n    use FireHeart, IceHeart;\n}\n$g = new DiamondGolem();\necho \"The golem's core: \" . $g->pulse();\n",
+ "solution": "<?php\ntrait FireHeart {\n    public function pulse() {\n        return \"burning pulse\";\n    }\n}\ntrait IceHeart {\n    public function pulse() {\n        return \"freezing pulse\";\n    }\n}\nclass DiamondGolem {\n    use FireHeart, IceHeart {\n        IceHeart::pulse insteadof FireHeart;\n    }\n}\n$g = new DiamondGolem();\necho \"The golem's core: \" . $g->pulse();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The golem's core: freezing pulse",
+   "desc": "the ice heart wins the duel"
+  },
+  {
+   "type": "code_contains",
+   "expected": "insteadof",
+   "desc": "the collision is resolved with insteadof"
+  },
+  {
+   "type": "code_contains",
+   "expected": "FireHeart, IceHeart",
+   "desc": "both hearts remain in the golem"
+  }
+ ],
+ "hints": [
+  "Fatal collision: both traits define pulse(). Removing a trait is forbidden — resolve it.",
+  "The use statement can take a block: use A, B { ... } with an insteadof rule.",
+  "use FireHeart, IceHeart { IceHeart::pulse insteadof FireHeart; }"
+ ],
+ "xp": 120,
+ "coins": 50,
+ "choices": [],
+ "correct": -1
+}

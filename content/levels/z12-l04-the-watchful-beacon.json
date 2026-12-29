@@ -1,0 +1,28 @@
+{
+ "id": "z12-l04-the-watchful-beacon",
+ "zone": 12,
+ "order": 4,
+ "type": "missing_rune",
+ "title": "The Watchful Beacon",
+ "monster": "parse_error_prime",
+ "goal": "When the beacon lights, all watchers react: village wakes gates close",
+ "brief": "The OBSERVER pattern: the beacon keeps a list of watchers and notifies each when something happens. Subscribers attach; the publisher loops and calls. The attach method just needs to remember.",
+ "code": "<?php\nclass Beacon {\n    private array $watchers = [];\n    public function attach(callable $w): void {\n        // remember the watcher\n    }\n    public function light(): void {\n        foreach ($this->watchers as $w) {\n            $w();\n        }\n    }\n}\n$b = new Beacon();\n$b->attach(fn() => print(\"village wakes \"));\n$b->attach(fn() => print(\"gates close \"));\n$b->light();\n",
+ "solution": "<?php\nclass Beacon {\n    private array $watchers = [];\n    public function attach(callable $w): void {\n        // remember the watcher\n        $this->watchers[] = $w;\n    }\n    public function light(): void {\n        foreach ($this->watchers as $w) {\n            $w();\n        }\n    }\n}\n$b = new Beacon();\n$b->attach(fn() => print(\"village wakes \"));\n$b->attach(fn() => print(\"gates close \"));\n$b->light();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "village wakes gates close",
+   "desc": "every watcher reacts in order"
+  }
+ ],
+ "hints": [
+  "The beacon lights... and nothing happens. attach() forgets everyone.",
+  "Append each watcher to the $watchers array.",
+  "Add $this->watchers[] = $w; inside attach()."
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

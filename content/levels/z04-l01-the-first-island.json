@@ -1,0 +1,28 @@
+{
+ "id": "z04-l01-the-first-island",
+ "zone": 4,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The First Island",
+ "monster": "off_by_wan",
+ "goal": "The ferry's first stop must be: First stop: Sandbar",
+ "brief": "An array is a row of boxes under one name. Boxes are numbered from ZERO: $islands[0] is the first island, [1] the second. Forgetting this is the single most common array bug in existence.",
+ "code": "<?php\n$islands = [\"Sandbar\", \"Palmrock\", \"Coral Cove\"];\necho \"First stop: \" . $islands[1];\n",
+ "solution": "<?php\n$islands = [\"Sandbar\", \"Palmrock\", \"Coral Cove\"];\necho \"First stop: \" . $islands[0];\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "First stop: Sandbar",
+   "desc": "ferry stops at Sandbar first"
+  }
+ ],
+ "hints": [
+  "The ferry went to Palmrock — the SECOND island. Why?",
+  "Array boxes are numbered starting at 0.",
+  "Use $islands[0] for the first island."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

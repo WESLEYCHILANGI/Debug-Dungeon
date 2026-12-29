@@ -1,0 +1,32 @@
+{
+ "id": "z08-l05-boss-the-silent-orchestra",
+ "zone": 8,
+ "order": 5,
+ "type": "boss",
+ "title": "BOSS: The Silent Orchestra",
+ "monster": "deprecat",
+ "goal": "Both sections must sound: la-pa",
+ "brief": "Functions can be imported too: use function Some\\Ns\\fn as name; The strings section is imported — the brass import was lost in the chaos. Restore it and the orchestra plays.",
+ "code": "<?php\nnamespace Music\\Strings;\nfunction note() {\n    return \"la\";\n}\n\nnamespace Music\\Brass;\nfunction note() {\n    return \"pa\";\n}\n\nnamespace Performance;\nuse function Music\\Strings\\note as string_note;\n// the brass import vanished...\necho string_note() . \"-\" . brass_note();\n",
+ "solution": "<?php\nnamespace Music\\Strings;\nfunction note() {\n    return \"la\";\n}\n\nnamespace Music\\Brass;\nfunction note() {\n    return \"pa\";\n}\n\nnamespace Performance;\nuse function Music\\Strings\\note as string_note;\nuse function Music\\Brass\\note as brass_note;\necho string_note() . \"-\" . brass_note();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "la-pa",
+   "desc": "strings and brass in harmony"
+  },
+  {
+   "type": "no_error",
+   "desc": "every note resolves"
+  }
+ ],
+ "hints": [
+  "brass_note() is undefined — compare how string_note() got its name.",
+  "Mirror the existing use-function line for the Brass namespace.",
+  "Add: use function Music\\Brass\\note as brass_note;"
+ ],
+ "xp": 110,
+ "coins": 45,
+ "choices": [],
+ "correct": -1
+}

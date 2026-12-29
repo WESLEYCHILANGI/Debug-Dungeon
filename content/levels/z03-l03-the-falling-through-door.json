@@ -1,0 +1,28 @@
+{
+ "id": "z03-l03-the-falling-through-door",
+ "zone": 3,
+ "order": 3,
+ "type": "bug_hunt",
+ "title": "The Falling-Through Door",
+ "monster": "off_by_wan",
+ "goal": "Choosing the north door must print ONLY: You enter the Loopwood.",
+ "brief": "In a switch, each case runs until it meets a break — otherwise execution FALLS THROUGH into the next case. Missing breaks are a classic source of double-triggered doors.",
+ "code": "<?php\n$door = \"north\";\nswitch ($door) {\n    case \"north\":\n        echo \"You enter the Loopwood. \";\n    case \"south\":\n        echo \"You fall into the swamp. \";\n        break;\n    default:\n        echo \"You stay put. \";\n}\n",
+ "solution": "<?php\n$door = \"north\";\nswitch ($door) {\n    case \"north\":\n        echo \"You enter the Loopwood. \";\n        break;\n    case \"south\":\n        echo \"You fall into the swamp. \";\n        break;\n    default:\n        echo \"You stay put. \";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "You enter the Loopwood.",
+   "desc": "north door leads only to the Loopwood"
+  }
+ ],
+ "hints": [
+  "You entered the north door... and ALSO fell into the swamp?",
+  "What stops a switch case from sliding into the next one?",
+  "Add break; at the end of the north case."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,32 @@
+{
+ "id": "z06-l04-the-shared-flame",
+ "zone": 6,
+ "order": 4,
+ "type": "bug_hunt",
+ "title": "The Shared Flame",
+ "monster": "diamond_golem",
+ "goal": "Light the forge once more — the flame count must reach: 4",
+ "brief": "static properties and methods belong to the CLASS itself, not to any object — perfect for a count all forges share. A method that touches self::$flames and is called as Forge::light() must itself be declared static.",
+ "code": "<?php\nclass Forge {\n    public static $flames = 3;\n    public function light() {\n        self::$flames++;\n    }\n}\nForge::light();\necho Forge::$flames;\n",
+ "solution": "<?php\nclass Forge {\n    public static $flames = 3;\n    public static function light() {\n        self::$flames++;\n    }\n}\nForge::light();\necho Forge::$flames;\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "4",
+   "desc": "the shared flame grows to 4"
+  },
+  {
+   "type": "no_error",
+   "desc": "no static-call errors"
+  }
+ ],
+ "hints": [
+  "Error: calling a non-static method statically. Look at how light() is called.",
+  "Forge::light() is a CLASS call — the method must be declared static.",
+  "Add static: public static function light() { ... }"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

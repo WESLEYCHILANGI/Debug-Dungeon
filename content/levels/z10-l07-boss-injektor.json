@@ -1,0 +1,42 @@
+{
+ "id": "z10-l07-boss-injektor",
+ "zone": 10,
+ "order": 7,
+ "type": "boss",
+ "title": "BOSS: Injektor",
+ "monster": "injektor",
+ "goal": "Repel the combined assault: the output must contain 'Intrusion repelled' and no live script tag.",
+ "brief": "Injektor attacks BOTH doors at once: an SQL injection in the login query AND an XSS payload waiting in the username echo. Fix the query with a prepared statement; the intruder falls into the safe branch, which already escapes. Two vulnerabilities, one clean fix.",
+ "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE users (name TEXT, pass TEXT)\");\n$db->exec(\"INSERT INTO users VALUES ('guard', 'bastion')\");\n\n$_POST = [\n    \"name\" => \"x' OR 'a'='a\",\n    \"pass\" => \"<script>open_gates()</script>\",\n];\n$q = \"SELECT COUNT(*) FROM users WHERE name = '{$_POST['name']}'\n      AND pass = '{$_POST['pass']}'\";\n$ok = $db->query($q)->fetchColumn() > 0;\nif ($ok) {\n    echo \"Welcome back, \" . $_POST[\"name\"];\n} else {\n    echo \"Intrusion repelled: \" . htmlspecialchars($_POST[\"name\"]);\n}\n",
+ "solution": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE users (name TEXT, pass TEXT)\");\n$db->exec(\"INSERT INTO users VALUES ('guard', 'bastion')\");\n\n$_POST = [\n    \"name\" => \"x' OR 'a'='a\",\n    \"pass\" => \"<script>open_gates()</script>\",\n];\n$stmt = $db->prepare(\n    \"SELECT COUNT(*) FROM users WHERE name = ? AND pass = ?\");\n$stmt->execute([$_POST[\"name\"], $_POST[\"pass\"]]);\n$ok = $stmt->fetchColumn() > 0;\nif ($ok) {\n    echo \"Welcome back, \" . $_POST[\"name\"];\n} else {\n    echo \"Intrusion repelled: \" . htmlspecialchars($_POST[\"name\"]);\n}\n",
+ "tests": [
+  {
+   "type": "output_contains",
+   "expected": "Intrusion repelled",
+   "desc": "the fake login is rejected"
+  },
+  {
+   "type": "output_not_contains",
+   "expected": "<script>",
+   "desc": "no live script escapes"
+  },
+  {
+   "type": "code_contains",
+   "expected": "prepare",
+   "desc": "the query is prepared, not glued"
+  },
+  {
+   "type": "no_error",
+   "desc": "the fortress stands"
+  }
+ ],
+ "hints": [
+  "The OR 'a'='a' trick makes the count positive — the intruder walks in the front door.",
+  "Rebuild the query as a prepared statement with two ? placeholders.",
+  "$stmt = $db->prepare(\"...name = ? AND pass = ?\"); $stmt->execute([$_POST[\"name\"], $_POST[\"pass\"]]);"
+ ],
+ "xp": 140,
+ "coins": 60,
+ "choices": [],
+ "correct": -1
+}

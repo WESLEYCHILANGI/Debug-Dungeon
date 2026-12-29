@@ -1,0 +1,23 @@
+{
+ "id": "z05-l07-the-assembly-line",
+ "zone": 5,
+ "order": 7,
+ "type": "oracle",
+ "title": "The Assembly Line",
+ "monster": "shuffler",
+ "goal": "Predict what rolls off the ore-processing line.",
+ "brief": "array_map transforms EVERY item through a function; array_filter keeps only the items that pass a test. Chained together they are an assembly line for data.",
+ "code": "<?php\n$ores = [1, 2, 3, 4];\n$doubled = array_map(fn($n) => $n * 2, $ores);\n$big = array_filter($doubled, fn($n) => $n > 4);\necho implode(\",\", $big);\n",
+ "solution": "<?php\n$ores = [1, 2, 3, 4];\n$doubled = array_map(fn($n) => $n * 2, $ores);\n$big = array_filter($doubled, fn($n) => $n > 4);\necho implode(\",\", $big);\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "6,8",
+  "2,4,6,8",
+  "8",
+  "3,4"
+ ],
+ "correct": 0
+}

@@ -1,0 +1,23 @@
+{
+ "id": "z10-l06-the-escaping-mirror",
+ "zone": 10,
+ "order": 6,
+ "type": "oracle",
+ "title": "The Escaping Mirror",
+ "monster": "injektor",
+ "goal": "Predict exactly how the mirror reflects this dangerous string.",
+ "brief": "htmlspecialchars converts: < to &lt;   > to &gt;   & to &amp;   \" to &quot;. Letters, digits and most punctuation pass through unchanged.",
+ "code": "<?php\n$s = \"<b>5 & 6</b>\";\necho htmlspecialchars($s);\n",
+ "solution": "<?php\n$s = \"<b>5 & 6</b>\";\necho htmlspecialchars($s);\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "&lt;b&gt;5 &amp; 6&lt;/b&gt;",
+  "<b>5 & 6</b>",
+  "&lt;b&gt;5 & 6&lt;/b&gt;",
+  "b5 &amp; 6b"
+ ],
+ "correct": 0
+}

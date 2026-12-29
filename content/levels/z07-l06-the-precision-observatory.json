@@ -1,0 +1,41 @@
+{
+ "id": "z07-l06-the-precision-observatory",
+ "zone": 7,
+ "order": 6,
+ "type": "bug_hunt",
+ "title": "The Precision Observatory",
+ "monster": "deprecat",
+ "goal": "Demand precision: enable strict types and set the dial with a true int: Set to 7°C",
+ "brief": "declare(strict_types=1); at the very top of a file turns off PHP's forgiving type coercion: an int parameter then accepts ONLY an int. Sloppy calls that 'sort of worked' become honest errors you fix at the source — here, pass 7, not \"7 degrees\".",
+ "code": "<?php\nfunction set_temperature(int $celsius) {\n    return \"Set to {$celsius}°C\";\n}\necho set_temperature(\"7 degrees\");\n",
+ "solution": "<?php\ndeclare(strict_types=1);\nfunction set_temperature(int $celsius) {\n    return \"Set to {$celsius}°C\";\n}\necho set_temperature(7);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Set to 7°C",
+   "desc": "the dial reads exactly 7"
+  },
+  {
+   "type": "code_contains",
+   "expected": "strict_types=1",
+   "desc": "the observatory enforces strict types"
+  },
+  {
+   "type": "no_error",
+   "desc": "no type errors"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no coercion grumbles"
+  }
+ ],
+ "hints": [
+  "Two changes: enable strict types at the top, and fix the sloppy call.",
+  "declare(strict_types=1); must be the FIRST statement after <?php.",
+  "Add the declare line, then call set_temperature(7) with a real integer."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

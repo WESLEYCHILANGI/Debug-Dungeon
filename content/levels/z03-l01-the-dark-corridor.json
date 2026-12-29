@@ -1,0 +1,28 @@
+{
+ "id": "z03-l01-the-dark-corridor",
+ "zone": 3,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Dark Corridor",
+ "monster": "off_by_wan",
+ "goal": "Only 2 torches burn — the corridor must warn: Too dark — light more torches!",
+ "brief": "if (condition) runs its block only when the condition is TRUE; otherwise the else block runs. The corridor is safe only with MORE than 3 torches. Read conditions out loud: 'if torches is greater than 3'.",
+ "code": "<?php\n$torches = 2;\n// Safe only with MORE than 3 lit torches.\nif ($torches < 3) {\n    echo \"Safe to pass.\";\n} else {\n    echo \"Too dark — light more torches!\";\n}\n",
+ "solution": "<?php\n$torches = 2;\n// Safe only with MORE than 3 lit torches.\nif ($torches > 3) {\n    echo \"Safe to pass.\";\n} else {\n    echo \"Too dark — light more torches!\";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Too dark — light more torches!",
+   "desc": "corridor warns when torches are few"
+  }
+ ],
+ "hints": [
+  "Read line 4 aloud: 'if torches is LESS than 3, it is safe'. Is that the rule?",
+  "The comment says safe means MORE than 3.",
+  "Flip < to > in the condition."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

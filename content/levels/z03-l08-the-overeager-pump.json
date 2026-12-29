@@ -1,0 +1,28 @@
+{
+ "id": "z03-l08-the-overeager-pump",
+ "zone": 3,
+ "order": 8,
+ "type": "bug_hunt",
+ "title": "The Overeager Pump",
+ "monster": "loopwyrm",
+ "goal": "The tank is empty (fuel = 0), so the pump must print only: Tank empty.",
+ "brief": "do-while runs its body ONCE before checking the condition — sometimes that is exactly wrong. A plain while checks FIRST and may run zero times. Choose the loop that matches reality.",
+ "code": "<?php\n$fuel = 0;\n// The pump must not run at all when fuel is 0.\ndo {\n    echo \"pumping \";\n    $fuel--;\n} while ($fuel > 0);\necho \"Tank empty.\";\n",
+ "solution": "<?php\n$fuel = 0;\n// The pump must not run at all when fuel is 0.\nwhile ($fuel > 0) {\n    echo \"pumping \";\n    $fuel--;\n}\necho \"Tank empty.\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Tank empty.",
+   "desc": "the pump never runs on an empty tank"
+  }
+ ],
+ "hints": [
+  "The pump ran once even though fuel was 0. When does do-while check its condition?",
+  "do-while always runs the body at least once. You need a loop that can run zero times.",
+  "Rewrite it as a plain while ($fuel > 0) { ... } loop."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

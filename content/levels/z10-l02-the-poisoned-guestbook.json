@@ -1,0 +1,38 @@
+{
+ "id": "z10-l02-the-poisoned-guestbook",
+ "zone": 10,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Poisoned Guestbook",
+ "monster": "injektor",
+ "goal": "Show the comment as harmless text — the script tags must appear escaped, not executed.",
+ "brief": "Echoing user text into HTML lets visitors inject <script> that runs in every OTHER visitor's browser — Cross-Site Scripting (XSS). htmlspecialchars() converts < > & \" into harmless entities. Escape on OUTPUT, every single time.",
+ "code": "<?php\n$comment = \"<script>steal()</script>Nice fortress!\";\n// Render the guestbook entry SAFELY.\necho \"<p>\" . $comment . \"</p>\";\n",
+ "solution": "<?php\n$comment = \"<script>steal()</script>Nice fortress!\";\n// Render the guestbook entry SAFELY.\necho \"<p>\" . htmlspecialchars($comment) . \"</p>\";\n",
+ "tests": [
+  {
+   "type": "output_contains",
+   "expected": "&lt;script&gt;",
+   "desc": "the script tag is neutralized into text"
+  },
+  {
+   "type": "output_not_contains",
+   "expected": "<script>",
+   "desc": "no live script tag survives"
+  },
+  {
+   "type": "output_contains",
+   "expected": "Nice fortress!",
+   "desc": "the honest part of the comment remains"
+  }
+ ],
+ "hints": [
+  "The <script> tag goes straight into the page — any visitor's browser would run it.",
+  "PHP has a function that turns < into &lt; and friends.",
+  "Wrap the comment: htmlspecialchars($comment)"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

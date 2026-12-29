@@ -1,0 +1,38 @@
+{
+ "id": "z05-l05-the-strict-appraiser",
+ "zone": 5,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Strict Appraiser",
+ "monster": "fatalis",
+ "goal": "The appraiser must value the relic at exactly: 150",
+ "brief": "Type declarations promise what goes in and out: function f(int $x): float. Break the promise and PHP throws a TypeError. Multiplying an int by 1.5 produces a FLOAT — the return type must say so.",
+ "code": "<?php\ndeclare(strict_types=1);\nfunction appraise(int $price): int {\n    return $price * 1.5;\n}\necho appraise(100);\n",
+ "solution": "<?php\ndeclare(strict_types=1);\nfunction appraise(int $price): float {\n    return $price * 1.5;\n}\necho appraise(100);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "150",
+   "desc": "the relic is valued at 150"
+  },
+  {
+   "type": "function",
+   "call": "appraise(200)",
+   "expected": 300.0,
+   "desc": "appraise(200) returns 300 (no hardcoding)"
+  },
+  {
+   "type": "no_error",
+   "desc": "no TypeError under strict types"
+  }
+ ],
+ "hints": [
+  "TypeError: the function promised to return int but produced a float.",
+  "100 * 1.5 is 150.0 — a float. Which part of the signature lies?",
+  "Change the return type from : int to : float."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

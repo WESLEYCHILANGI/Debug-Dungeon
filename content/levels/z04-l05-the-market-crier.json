@@ -1,0 +1,32 @@
+{
+ "id": "z04-l05-the-market-crier",
+ "zone": 4,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Market Crier",
+ "monster": "nully",
+ "goal": "Announce every price: bread costs 3 coins. fish costs 7 coins.",
+ "brief": "foreach ($arr as $key => $value) visits every pair in an associative array. With only ($arr as $value) you get just the VALUES — and using a value as if it were a key asks the array all the wrong questions.",
+ "code": "<?php\n$prices = [\"bread\" => 3, \"fish\" => 7];\nforeach ($prices as $item) {\n    echo $item . \" costs \" . $prices[$item] . \" coins. \";\n}\n",
+ "solution": "<?php\n$prices = [\"bread\" => 3, \"fish\" => 7];\nforeach ($prices as $item => $price) {\n    echo $item . \" costs \" . $price . \" coins. \";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "bread costs 3 coins. fish costs 7 coins.",
+   "desc": "every ware is announced with its price"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no undefined-key warnings"
+  }
+ ],
+ "hints": [
+  "Run it: $item holds 3 and 7 — the VALUES, not the names.",
+  "foreach can hand you both: as $key => $value.",
+  "Write foreach ($prices as $item => $price) and echo $price."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

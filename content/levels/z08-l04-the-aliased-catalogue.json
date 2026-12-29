@@ -1,0 +1,32 @@
+{
+ "id": "z08-l04-the-aliased-catalogue",
+ "zone": 8,
+ "order": 4,
+ "type": "bug_hunt",
+ "title": "The Aliased Catalogue",
+ "monster": "deprecat",
+ "goal": "Count the instruments through the alias: Instruments: 88",
+ "brief": "use ... as Alias renames an import: use Library\\Catalogue as Cat makes Cat the ONLY short name for it here — the original short name Catalogue is not registered. Whichever name you import is the name you must call.",
+ "code": "<?php\nnamespace Library;\nclass Catalogue {\n    public static function count() {\n        return 88;\n    }\n}\n\nnamespace App;\nuse Library\\Catalogue as Cat;\necho \"Instruments: \" . Catalogue::count();\n",
+ "solution": "<?php\nnamespace Library;\nclass Catalogue {\n    public static function count() {\n        return 88;\n    }\n}\n\nnamespace App;\nuse Library\\Catalogue as Cat;\necho \"Instruments: \" . Cat::count();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Instruments: 88",
+   "desc": "the catalogue is consulted via its alias"
+  },
+  {
+   "type": "no_error",
+   "desc": "the class resolves"
+  }
+ ],
+ "hints": [
+  "App\\Catalogue not found — but you imported the class under a different name.",
+  "The use statement gave the class the alias Cat.",
+  "Call Cat::count() (or drop the alias from the use statement)."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

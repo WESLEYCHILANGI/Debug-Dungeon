@@ -1,0 +1,28 @@
+{
+ "id": "z01-l06-the-mute-fountain",
+ "zone": 1,
+ "order": 6,
+ "type": "missing_rune",
+ "title": "The Mute Fountain",
+ "monster": "nully",
+ "goal": "Make the fountain say exactly: Hello, Serverland!",
+ "brief": "Time to write your own line from scratch. echo, one string in quotes, one semicolon. That's a complete PHP statement.",
+ "code": "<?php\n// The fountain's voice was erased. Write one line that prints:\n// Hello, Serverland!\n",
+ "solution": "<?php\n// The fountain's voice was erased. Write one line that prints:\n// Hello, Serverland!\necho \"Hello, Serverland!\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Hello, Serverland!",
+   "desc": "fountain speaks the exact greeting"
+  }
+ ],
+ "hints": [
+  "You need one statement: echo, then the text in quotes, then ;",
+  "echo \"some text here\"; prints exactly that text.",
+  "Write: echo \"Hello, Serverland!\"; on its own line."
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

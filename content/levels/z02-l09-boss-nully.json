@@ -1,0 +1,32 @@
+{
+ "id": "z02-l09-boss-nully",
+ "zone": 2,
+ "order": 9,
+ "type": "boss",
+ "title": "BOSS: Nully",
+ "monster": "nully",
+ "goal": "Light all four pedestals: The four pedestals: flame, wave, stone, gust.",
+ "brief": "Nully has drained one pedestal — a variable that is used but never assigned. Your Dump Vision (the warning in the terminal) names the missing one. The fourth pedestal's element word is gust.",
+ "code": "<?php\n// Nully drained one of these pedestals...\n$fire  = \"flame\";\n$water = \"wave\";\n$earth = \"stone\";\necho \"The four pedestals: $fire, $water, $earth, $wind.\";\n",
+ "solution": "<?php\n// Nully drained one of these pedestals...\n$fire  = \"flame\";\n$water = \"wave\";\n$earth = \"stone\";\n$wind  = \"gust\";\necho \"The four pedestals: $fire, $water, $earth, $wind.\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The four pedestals: flame, wave, stone, gust.",
+   "desc": "all four pedestals shine"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "Nully is fully banished (no warnings)"
+  }
+ ],
+ "hints": [
+  "Run the code — the warning tells you exactly which pedestal Nully drained.",
+  "$wind is used in the echo but never given a value.",
+  "Add $wind = \"gust\"; before the echo."
+ ],
+ "xp": 100,
+ "coins": 40,
+ "choices": [],
+ "correct": -1
+}

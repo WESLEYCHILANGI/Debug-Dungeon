@@ -1,0 +1,32 @@
+{
+ "id": "z08-l01-the-misplayed-note",
+ "zone": 8,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Misplayed Note",
+ "monster": "deprecat",
+ "goal": "The hall must ring: A perfect fifth rings out.",
+ "brief": "A namespace is a family name for code: inside namespace Conservatory, the function tune() is really Conservatory\\tune(). A leading backslash \\tune() says 'the GLOBAL tune()' — which does not exist here. Inside a namespace, plain names resolve to the local namespace first.",
+ "code": "<?php\nnamespace Conservatory;\nfunction tune() {\n    return \"A perfect fifth rings out.\";\n}\necho \\tune();\n",
+ "solution": "<?php\nnamespace Conservatory;\nfunction tune() {\n    return \"A perfect fifth rings out.\";\n}\necho tune();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "A perfect fifth rings out.",
+   "desc": "the tuning fork is found and struck"
+  },
+  {
+   "type": "no_error",
+   "desc": "no undefined-function errors"
+  }
+ ],
+ "hints": [
+  "Undefined function tune() — yet it's defined six lines up. Look at the call.",
+  "\\tune() means the GLOBAL tune. Yours lives in the Conservatory namespace.",
+  "Remove the leading backslash: echo tune();"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,23 @@
+{
+ "id": "z07-l04-the-ritual-of-cleanup",
+ "zone": 7,
+ "order": 4,
+ "type": "oracle",
+ "title": "The Ritual of Cleanup",
+ "monster": "stormcaller",
+ "goal": "Predict the ritual's exact chant, word by word.",
+ "brief": "finally ALWAYS runs — after the try, after the catch, even squeezing in before a return leaves the function. It is where cleanup lives. Trace the order carefully.",
+ "code": "<?php\nfunction ritual() {\n    try {\n        echo \"begin \";\n        throw new Exception(\"storm\");\n    } catch (Exception $e) {\n        echo \"caught \";\n        return \"done\";\n    } finally {\n        echo \"cleanup \";\n    }\n}\necho ritual();\n",
+ "solution": "<?php\nfunction ritual() {\n    try {\n        echo \"begin \";\n        throw new Exception(\"storm\");\n    } catch (Exception $e) {\n        echo \"caught \";\n        return \"done\";\n    } finally {\n        echo \"cleanup \";\n    }\n}\necho ritual();\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "begin caught cleanup done",
+  "begin caught done",
+  "begin cleanup caught done",
+  "begin caught done cleanup"
+ ],
+ "correct": 0
+}

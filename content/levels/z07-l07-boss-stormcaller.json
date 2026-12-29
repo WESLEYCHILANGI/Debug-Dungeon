@@ -1,0 +1,38 @@
+{
+ "id": "z07-l07-boss-stormcaller",
+ "zone": 7,
+ "order": 7,
+ "type": "boss",
+ "title": "BOSS: Stormcaller",
+ "monster": "stormcaller",
+ "goal": "The beacon must ALWAYS light, storm or no storm: Warning: A tempest approaches! Beacon lit.",
+ "brief": "The Stormcaller hurls a StormException from deep in the reading chain. You may NOT remove the throw — storms are real. Catch it at the right altitude so the warning is spoken AND the beacon still lights.",
+ "code": "<?php\nclass StormException extends Exception {}\nfunction read_sky() {\n    throw new StormException(\"A tempest approaches!\");\n}\nfunction warn_villages() {\n    return read_sky();\n}\n// The beacon must ALWAYS light, storm or not.\necho warn_villages();\necho \" Beacon lit.\";\n",
+ "solution": "<?php\nclass StormException extends Exception {}\nfunction read_sky() {\n    throw new StormException(\"A tempest approaches!\");\n}\nfunction warn_villages() {\n    return read_sky();\n}\n// The beacon must ALWAYS light, storm or not.\ntry {\n    echo warn_villages();\n} catch (StormException $e) {\n    echo \"Warning: \" . $e->getMessage();\n}\necho \" Beacon lit.\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Warning: A tempest approaches! Beacon lit.",
+   "desc": "warning spoken, beacon lit"
+  },
+  {
+   "type": "throws",
+   "call": "read_sky()",
+   "exception": "StormException",
+   "desc": "the storm still rages (throw not removed)"
+  },
+  {
+   "type": "no_error",
+   "desc": "nothing escapes uncaught"
+  }
+ ],
+ "hints": [
+  "You cannot silence the storm — catch it where the beacon code can still run.",
+  "Wrap ONLY the warn_villages() call in try/catch; keep the beacon echo outside.",
+  "catch (StormException $e) { echo \"Warning: \" . $e->getMessage(); }"
+ ],
+ "xp": 120,
+ "coins": 50,
+ "choices": [],
+ "correct": -1
+}

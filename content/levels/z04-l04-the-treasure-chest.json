@@ -1,0 +1,28 @@
+{
+ "id": "z04-l04-the-treasure-chest",
+ "zone": 4,
+ "order": 4,
+ "type": "missing_rune",
+ "title": "The Treasure Chest",
+ "monster": "shuffler",
+ "goal": "The chest must hold three gems: ruby, pearl, opal",
+ "brief": "$chest[] = \"pearl\"; appends one item to the end of an array — the empty brackets mean \"next free slot\". implode(\", \", $arr) glues all items into one string with a separator.",
+ "code": "<?php\n$chest = [\"ruby\"];\n// Add \"pearl\" and then \"opal\" to the chest (two lines):\n\necho implode(\", \", $chest);\n",
+ "solution": "<?php\n$chest = [\"ruby\"];\n// Add \"pearl\" and then \"opal\" to the chest (two lines):\n$chest[] = \"pearl\";\n$chest[] = \"opal\";\necho implode(\", \", $chest);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "ruby, pearl, opal",
+   "desc": "chest holds all three gems in order"
+  }
+ ],
+ "hints": [
+  "You need to append two items to $chest.",
+  "$chest[] = \"something\"; adds one item to the end.",
+  "Add $chest[] = \"pearl\"; then $chest[] = \"opal\"; before the echo."
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

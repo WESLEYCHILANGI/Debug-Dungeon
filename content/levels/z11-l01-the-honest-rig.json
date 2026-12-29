@@ -1,0 +1,40 @@
+{
+ "id": "z11-l01-the-honest-rig",
+ "zone": 11,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Honest Rig",
+ "monster": "fatalis",
+ "goal": "Fill in the spec's expected values, then make the rounder obey them: PASS rounds 2.7 up / PASS rounds 2.2 down",
+ "brief": "Tests state what SHOULD happen before you trust what does. The spec says 0.5 rounds UP — but (int) casting TRUNCATES (2.7 becomes 2). First write the true expectations, watch them FAIL, then fix the function until they pass. That is test-driven thinking.",
+ "code": "<?php\n// SPEC: round a price to whole coins (0.5 rounds up).\nfunction round_price(float $p): int {\n    return (int) $p;\n}\nfunction assert_equal($expected, $actual, $label) {\n    echo ($expected === $actual ? \"PASS \" : \"FAIL \") . $label . \"\\n\";\n}\n// Fill in the expected values from the SPEC (not from the code!):\nassert_equal(0, round_price(2.7), \"rounds 2.7 up\");\nassert_equal(0, round_price(2.2), \"rounds 2.2 down\");\n",
+ "solution": "<?php\n// SPEC: round a price to whole coins (0.5 rounds up).\nfunction round_price(float $p): int {\n    return (int) round($p);\n}\nfunction assert_equal($expected, $actual, $label) {\n    echo ($expected === $actual ? \"PASS \" : \"FAIL \") . $label . \"\\n\";\n}\n// Fill in the expected values from the SPEC (not from the code!):\nassert_equal(3, round_price(2.7), \"rounds 2.7 up\");\nassert_equal(2, round_price(2.2), \"rounds 2.2 down\");\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "PASS rounds 2.7 up\nPASS rounds 2.2 down",
+   "desc": "both spec assertions pass honestly"
+  },
+  {
+   "type": "function",
+   "call": "round_price(4.5)",
+   "expected": 5,
+   "desc": "4.5 rounds up to 5 (the spec, verified)"
+  },
+  {
+   "type": "function",
+   "call": "round_price(4.2)",
+   "expected": 4,
+   "desc": "4.2 rounds down to 4"
+  }
+ ],
+ "hints": [
+  "Two jobs: the expected values (currently 0) are wrong AND the function truncates.",
+  "Per the spec: 2.7 should become 3, 2.2 should become 2. Fix the expectations first, run, watch them fail.",
+  "Then fix the function: return (int) round($p);"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

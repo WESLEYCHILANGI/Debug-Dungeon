@@ -1,0 +1,40 @@
+{
+ "id": "z05-l02-the-hollow-anvil",
+ "zone": 5,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Hollow Anvil",
+ "monster": "nully",
+ "goal": "The anvil must yield its sum: Total: 7",
+ "brief": "A function computes things in its own private workshop. Without a return statement, the result never leaves the workshop — the caller receives null. Calculating is not enough; you must hand the result back.",
+ "code": "<?php\nfunction anvil_total($a, $b) {\n    $sum = $a + $b;\n}\n$t = anvil_total(3, 4);\necho \"Total: \" . $t;\n",
+ "solution": "<?php\nfunction anvil_total($a, $b) {\n    $sum = $a + $b;\n    return $sum;\n}\n$t = anvil_total(3, 4);\necho \"Total: \" . $t;\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Total: 7",
+   "desc": "the sum emerges"
+  },
+  {
+   "type": "function",
+   "call": "anvil_total(3, 4)",
+   "expected": 7,
+   "desc": "anvil_total(3, 4) returns 7"
+  },
+  {
+   "type": "function",
+   "call": "anvil_total(10, -4)",
+   "expected": 6,
+   "desc": "anvil_total(10, -4) returns 6 (no hardcoding!)"
+  }
+ ],
+ "hints": [
+  "The function computes $sum... and then does what with it?",
+  "The caller receives nothing because the function never returns.",
+  "Add return $sum; inside the function."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

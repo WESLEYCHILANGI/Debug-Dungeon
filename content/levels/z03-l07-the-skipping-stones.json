@@ -1,0 +1,23 @@
+{
+ "id": "z03-l07-the-skipping-stones",
+ "zone": 3,
+ "order": 7,
+ "type": "oracle",
+ "title": "The Skipping Stones",
+ "monster": "loopwyrm",
+ "goal": "Trace the loop in your head: which stones does Byte land on?",
+ "brief": "continue skips the REST of this iteration and jumps to the next one. break leaves the loop entirely. Trace loops one iteration at a time, with a finger on the current value of $i.",
+ "code": "<?php\nfor ($i = 1; $i <= 6; $i++) {\n    if ($i % 2 == 0) {\n        continue;\n    }\n    if ($i > 4) {\n        break;\n    }\n    echo $i . \" \";\n}\n",
+ "solution": "<?php\nfor ($i = 1; $i <= 6; $i++) {\n    if ($i % 2 == 0) {\n        continue;\n    }\n    if ($i > 4) {\n        break;\n    }\n    echo $i . \" \";\n}\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "1 3",
+  "1 3 5",
+  "1 2 3 4",
+  "2 4 6"
+ ],
+ "correct": 0
+}

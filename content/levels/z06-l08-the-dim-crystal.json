@@ -1,0 +1,32 @@
+{
+ "id": "z06-l08-the-dim-crystal",
+ "zone": 6,
+ "order": 8,
+ "type": "bug_hunt",
+ "title": "The Dim Crystal",
+ "monster": "diamond_golem",
+ "goal": "The crystal must shine: The crystal emits a soft light",
+ "brief": "A trait is a reusable bundle of methods any class can absorb with 'use TraitName;' — horizontal inheritance for shared behavior. Declaring the trait is not enough; the class must actually use it.",
+ "code": "<?php\ntrait Glows {\n    public function aura() {\n        return \"soft light\";\n    }\n}\nclass Crystal {\n}\n$c = new Crystal();\necho \"The crystal emits a \" . $c->aura();\n",
+ "solution": "<?php\ntrait Glows {\n    public function aura() {\n        return \"soft light\";\n    }\n}\nclass Crystal {\n    use Glows;\n}\n$c = new Crystal();\necho \"The crystal emits a \" . $c->aura();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The crystal emits a soft light",
+   "desc": "the trait's glow is absorbed"
+  },
+  {
+   "type": "no_error",
+   "desc": "aura() exists on the crystal"
+  }
+ ],
+ "hints": [
+  "Crystal has no aura() method — but the Glows trait offers one.",
+  "A class absorbs a trait with a one-line statement in its body.",
+  "Add use Glows; inside class Crystal { }."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

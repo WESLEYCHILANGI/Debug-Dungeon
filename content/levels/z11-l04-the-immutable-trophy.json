@@ -1,0 +1,37 @@
+{
+ "id": "z11-l04-the-immutable-trophy",
+ "zone": 11,
+ "order": 4,
+ "type": "bug_hunt",
+ "title": "The Immutable Trophy",
+ "monster": "fatalis",
+ "goal": "The trophy keeps its true owner: Trophy belongs to Byte",
+ "brief": "readonly properties can be written exactly ONCE (in the constructor) and never again — immutability enforced by the language. When someone tries to overwrite one, the fix is not to remove readonly; it is to remove the illegitimate write.",
+ "code": "<?php\nclass Trophy {\n    public function __construct(\n        public readonly string $owner\n    ) {}\n}\n$t = new Trophy(\"Byte\");\n$t->owner = \"Impostor\";\necho \"Trophy belongs to \" . $t->owner;\n",
+ "solution": "<?php\nclass Trophy {\n    public function __construct(\n        public readonly string $owner\n    ) {}\n}\n$t = new Trophy(\"Byte\");\necho \"Trophy belongs to \" . $t->owner;\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Trophy belongs to Byte",
+   "desc": "the rightful owner remains"
+  },
+  {
+   "type": "code_contains",
+   "expected": "readonly",
+   "desc": "the trophy stays immutable"
+  },
+  {
+   "type": "no_error",
+   "desc": "no illegal writes"
+  }
+ ],
+ "hints": [
+  "Error: cannot modify readonly property. Who is trying to?",
+  "readonly is doing its job — the impostor's line is the bug.",
+  "Delete the $t->owner = \"Impostor\"; line."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

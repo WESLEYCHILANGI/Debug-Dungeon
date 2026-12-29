@@ -1,0 +1,32 @@
+{
+ "id": "z08-l02-the-piano-in-another-hall",
+ "zone": 8,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Piano in Another Hall",
+ "monster": "deprecat",
+ "goal": "Play the piano from the Stage: plink",
+ "brief": "Code in namespace Stage cannot see Hall\\Piano by its short name — PHP looks for Stage\\Piano and finds nothing. 'use Hall\\Piano;' imports the class so the short name works. This is exactly what those use-blocks at the top of real PHP files do.",
+ "code": "<?php\nnamespace Hall;\nclass Piano {\n    public static function play() {\n        return \"plink\";\n    }\n}\n\nnamespace Stage;\necho Piano::play();\n",
+ "solution": "<?php\nnamespace Hall;\nclass Piano {\n    public static function play() {\n        return \"plink\";\n    }\n}\n\nnamespace Stage;\nuse Hall\\Piano;\necho Piano::play();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "plink",
+   "desc": "the piano sounds from the stage"
+  },
+  {
+   "type": "no_error",
+   "desc": "the class is found"
+  }
+ ],
+ "hints": [
+  "Class \"Stage\\Piano\" not found — the piano lives in the Hall namespace.",
+  "Import it into the Stage with a use statement.",
+  "Add use Hall\\Piano; right after namespace Stage;"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

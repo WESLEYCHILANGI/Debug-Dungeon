@@ -1,0 +1,32 @@
+{
+ "id": "z09-l06-the-pearl-census",
+ "zone": 9,
+ "order": 6,
+ "type": "bug_hunt",
+ "title": "The Pearl Census",
+ "monster": "corruptor",
+ "goal": "Count the big pearls: Big pearls: 2",
+ "brief": "PDO is PHP's universal database gateway. $db->query(sql) runs a SELECT and fetchColumn() grabs the first value of the first row. SQL errors name the missing table — read them as carefully as PHP errors. (This is a real SQLite database in memory!)",
+ "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE pearls (id INTEGER PRIMARY KEY, size INT)\");\n$db->exec(\"INSERT INTO pearls (size) VALUES (7), (12), (5)\");\n$stmt = $db->query(\"SELECT COUNT(*) FROM pearl WHERE size > 6\");\necho \"Big pearls: \" . $stmt->fetchColumn();\n",
+ "solution": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE pearls (id INTEGER PRIMARY KEY, size INT)\");\n$db->exec(\"INSERT INTO pearls (size) VALUES (7), (12), (5)\");\n$stmt = $db->query(\"SELECT COUNT(*) FROM pearls WHERE size > 6\");\necho \"Big pearls: \" . $stmt->fetchColumn();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Big pearls: 2",
+   "desc": "the census counts 2 big pearls"
+  },
+  {
+   "type": "no_error",
+   "desc": "the query finds its table"
+  }
+ ],
+ "hints": [
+  "PDOException: no such table. Compare the SELECT with the CREATE TABLE.",
+  "The table was created as 'pearls' — plural.",
+  "Fix the query: SELECT COUNT(*) FROM pearls WHERE size > 6"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

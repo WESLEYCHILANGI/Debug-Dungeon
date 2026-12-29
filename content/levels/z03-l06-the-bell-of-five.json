@@ -1,0 +1,28 @@
+{
+ "id": "z03-l06-the-bell-of-five",
+ "zone": 3,
+ "order": 6,
+ "type": "bug_hunt",
+ "title": "The Bell of Five",
+ "monster": "off_by_wan",
+ "goal": "Ring the bell EXACTLY five times: DONG DONG DONG DONG DONG",
+ "brief": "for ($i = 1; $i <= 5; $i++) runs with i = 1,2,3,4,5 — five times. Starting at 0 with <= 5 gives SIX runs. Off-By-Wan lives in the gap between < and <=. Count your loop's first and last value on your fingers.",
+ "code": "<?php\n// Ring the bell exactly 5 times.\nfor ($i = 0; $i <= 5; $i++) {\n    echo \"DONG \";\n}\n",
+ "solution": "<?php\n// Ring the bell exactly 5 times.\nfor ($i = 1; $i <= 5; $i++) {\n    echo \"DONG \";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "DONG DONG DONG DONG DONG",
+   "desc": "the bell rings exactly five times"
+  }
+ ],
+ "hints": [
+  "Count the DONGs in the output. How many did you get?",
+  "i runs 0,1,2,3,4,5 — that is six values.",
+  "Start at $i = 1 (or use $i < 5)."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,33 @@
+{
+ "id": "z10-l04-the-tower-whitelist",
+ "zone": 10,
+ "order": 4,
+ "type": "bug_hunt",
+ "title": "The Tower Whitelist",
+ "monster": "injektor",
+ "goal": "Unknown tower names are intruders: Intruder!",
+ "brief": "When input must be one of a KNOWN set, compare against a whitelist: in_array($input, $allowed, true). Trying to sanitize evil out of a string is a losing game — allowing only known-good values wins it.",
+ "code": "<?php\n$_GET = [\"tower\" => \"9; DROP TABLE walls\"];\n$allowed = [\"north\", \"south\", \"east\", \"west\"];\n$tower = $_GET[\"tower\"];\necho \"Opening tower: \" . $tower;\n",
+ "solution": "<?php\n$_GET = [\"tower\" => \"9; DROP TABLE walls\"];\n$allowed = [\"north\", \"south\", \"east\", \"west\"];\n$tower = $_GET[\"tower\"];\nif (in_array($tower, $allowed, true)) {\n    echo \"Opening tower: \" . $tower;\n} else {\n    echo \"Intruder!\";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Intruder!",
+   "desc": "the hostile name is rejected"
+  },
+  {
+   "type": "code_contains",
+   "expected": "in_array",
+   "desc": "a whitelist guards the towers"
+  }
+ ],
+ "hints": [
+  "The tower name goes straight to the door mechanism — whatever it says.",
+  "Check the input against $allowed before using it; reject everything else.",
+  "if (in_array($tower, $allowed, true)) { ...open... } else { echo \"Intruder!\"; }"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

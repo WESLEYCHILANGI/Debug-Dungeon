@@ -1,0 +1,38 @@
+{
+ "id": "z07-l03-the-wrong-alarm",
+ "zone": 7,
+ "order": 3,
+ "type": "bug_hunt",
+ "title": "The Wrong Alarm",
+ "monster": "stormcaller",
+ "goal": "A 60° slope must trigger evacuation: EVACUATE: Avalanche risk!",
+ "brief": "Custom exception classes (class AvalancheException extends Exception) let catch blocks listen for SPECIFIC dangers. A catch for AvalancheException ignores a plain Exception flying past — throw the type your catchers are listening for.",
+ "code": "<?php\nclass AvalancheException extends Exception {}\nfunction check_slope($angle) {\n    if ($angle > 45) {\n        throw new Exception(\"Avalanche risk!\");\n    }\n    return \"Slope is safe.\";\n}\ntry {\n    echo check_slope(60);\n} catch (AvalancheException $e) {\n    echo \"EVACUATE: \" . $e->getMessage();\n}\n",
+ "solution": "<?php\nclass AvalancheException extends Exception {}\nfunction check_slope($angle) {\n    if ($angle > 45) {\n        throw new AvalancheException(\"Avalanche risk!\");\n    }\n    return \"Slope is safe.\";\n}\ntry {\n    echo check_slope(60);\n} catch (AvalancheException $e) {\n    echo \"EVACUATE: \" . $e->getMessage();\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "EVACUATE: Avalanche risk!",
+   "desc": "the specific alarm fires"
+  },
+  {
+   "type": "throws",
+   "call": "check_slope(60)",
+   "exception": "AvalancheException",
+   "desc": "steep slopes throw the avalanche type"
+  },
+  {
+   "type": "no_error",
+   "desc": "nothing escapes uncaught"
+  }
+ ],
+ "hints": [
+  "The catch listens for AvalancheException, but a plain Exception flew past it.",
+  "The throw and the catch must speak the same type.",
+  "Throw new AvalancheException(...) instead of new Exception(...)."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

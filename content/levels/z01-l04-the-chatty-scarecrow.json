@@ -1,0 +1,28 @@
+{
+ "id": "z01-l04-the-chatty-scarecrow",
+ "zone": 1,
+ "order": 4,
+ "type": "bug_hunt",
+ "title": "The Chatty Scarecrow",
+ "monster": "parsey",
+ "goal": "Only \"The well is full.\" may be printed. The farmer's note must stay — as a comment.",
+ "brief": "Lines starting with // are comments: notes for humans that PHP ignores. Without //, PHP tries to run your grocery list as code and panics.",
+ "code": "<?php\nRemember to water the crops\necho \"The well is full.\";\n",
+ "solution": "<?php\n// Remember to water the crops\necho \"The well is full.\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The well is full.",
+   "desc": "only the well report is printed"
+  }
+ ],
+ "hints": [
+  "Line 2 is a note for the farmer, not PHP code. PHP still tries to run it.",
+  "How do you mark a line as a comment so PHP skips it?",
+  "Put // at the start of line 2."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

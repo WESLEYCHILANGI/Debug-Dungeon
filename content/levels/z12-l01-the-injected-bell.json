@@ -1,0 +1,32 @@
+{
+ "id": "z12-l01-the-injected-bell",
+ "zone": 12,
+ "order": 1,
+ "type": "missing_rune",
+ "title": "The Injected Bell",
+ "monster": "parse_error_prime",
+ "goal": "The tower must ring its injected bell: ding!",
+ "brief": "Dependency Injection: instead of a class secretly building what it needs, its dependencies are HANDED IN through the constructor. The tower below already receives a Bell — it just forgets to keep it. Store the dependency, and the tower can ring anything you give it.",
+ "code": "<?php\nclass Bell {\n    public function ring(): string {\n        return \"ding\";\n    }\n}\nclass Tower {\n    private $bell;\n    public function __construct(Bell $bell) {\n        // store the injected bell\n    }\n    public function alarm(): string {\n        return $this->bell->ring() . \"!\";\n    }\n}\n$tower = new Tower(new Bell());\necho $tower->alarm();\n",
+ "solution": "<?php\nclass Bell {\n    public function ring(): string {\n        return \"ding\";\n    }\n}\nclass Tower {\n    private $bell;\n    public function __construct(Bell $bell) {\n        // store the injected bell\n        $this->bell = $bell;\n    }\n    public function alarm(): string {\n        return $this->bell->ring() . \"!\";\n    }\n}\n$tower = new Tower(new Bell());\necho $tower->alarm();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "ding!",
+   "desc": "the injected bell rings"
+  },
+  {
+   "type": "no_error",
+   "desc": "no null-bell errors"
+  }
+ ],
+ "hints": [
+  "Error: ring() on null — the bell arrived but was never kept.",
+  "The constructor receives $bell and must store it on the object.",
+  "Add $this->bell = $bell; inside the constructor."
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

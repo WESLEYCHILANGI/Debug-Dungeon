@@ -1,0 +1,34 @@
+{
+ "id": "z12-l06-the-grand-assembly",
+ "zone": 12,
+ "order": 6,
+ "type": "missing_rune",
+ "title": "The Grand Assembly",
+ "monster": "parse_error_prime",
+ "goal": "Assemble Model-View-Controller: <h1>Byte — level 12</h1>",
+ "brief": "MVC in one breath: the MODEL owns data, the VIEW renders it, the CONTROLLER connects the two — one line that fetches and hands over. Keeping the three separate is what keeps big apps sane.",
+ "code": "<?php\n// MODEL\nfunction get_hero(): array {\n    return [\"name\" => \"Byte\", \"level\" => 12];\n}\n// VIEW\nfunction render(array $hero): string {\n    return \"<h1>{$hero['name']} — level {$hero['level']}</h1>\";\n}\n// CONTROLLER: fetch from the model, hand to the view.\nfunction hero_page(): string {\n}\necho hero_page();\n",
+ "solution": "<?php\n// MODEL\nfunction get_hero(): array {\n    return [\"name\" => \"Byte\", \"level\" => 12];\n}\n// VIEW\nfunction render(array $hero): string {\n    return \"<h1>{$hero['name']} — level {$hero['level']}</h1>\";\n}\n// CONTROLLER: fetch from the model, hand to the view.\nfunction hero_page(): string {\n    return render(get_hero());\n}\necho hero_page();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "<h1>Byte — level 12</h1>",
+   "desc": "the page renders through all three layers"
+  },
+  {
+   "type": "function",
+   "call": "hero_page()",
+   "expected": "<h1>Byte — level 12</h1>",
+   "desc": "the controller returns the rendered view"
+  }
+ ],
+ "hints": [
+  "The controller is one line: model out, view in.",
+  "get_hero() gives the data; render() wants the data.",
+  "return render(get_hero());"
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

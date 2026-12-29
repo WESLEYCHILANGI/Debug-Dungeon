@@ -1,0 +1,28 @@
+{
+ "id": "z03-l02-the-ranked-duel",
+ "zone": 3,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Ranked Duel",
+ "monster": "off_by_wan",
+ "goal": "A power of 95 must be judged: legendary",
+ "brief": "if/elseif chains check conditions TOP TO BOTTOM and run only the FIRST match. If a broad condition (>= 70) comes before a narrow one (>= 90), the narrow one can never win. Order conditions narrow-to-broad.",
+ "code": "<?php\n$power = 95;\n// 90+: legendary   70+: strong   otherwise: training\nif ($power >= 70) {\n    echo \"strong\";\n} elseif ($power >= 90) {\n    echo \"legendary\";\n} else {\n    echo \"training\";\n}\n",
+ "solution": "<?php\n$power = 95;\n// 90+: legendary   70+: strong   otherwise: training\nif ($power >= 90) {\n    echo \"legendary\";\n} elseif ($power >= 70) {\n    echo \"strong\";\n} else {\n    echo \"training\";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "legendary",
+   "desc": "95 power earns the legendary rank"
+  }
+ ],
+ "hints": [
+  "95 is >= 70, so the first branch wins... but 95 is also >= 90.",
+  "The broad check swallows everything before the narrow check gets a turn.",
+  "Swap the two conditions: check >= 90 first, then >= 70."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,37 @@
+{
+ "id": "z11-l02-the-lazy-river",
+ "zone": 11,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Lazy River",
+ "monster": "loopwyrm",
+ "goal": "Generate the first four perfect squares lazily: 1 4 9 16",
+ "brief": "A GENERATOR uses yield instead of return: it hands out one value, pauses, and resumes on the next request — an infinite river you sip from. return in a loop exits the whole function on the first pass; yield is what keeps it flowing.",
+ "code": "<?php\nfunction squares() {\n    for ($i = 1; $i <= 4; $i++) {\n        return $i * $i;\n    }\n}\nforeach (squares() as $sq) {\n    echo $sq . \" \";\n}\n",
+ "solution": "<?php\nfunction squares() {\n    for ($i = 1; $i <= 4; $i++) {\n        yield $i * $i;\n    }\n}\nforeach (squares() as $sq) {\n    echo $sq . \" \";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "1 4 9 16",
+   "desc": "four squares flow from the river"
+  },
+  {
+   "type": "code_contains",
+   "expected": "yield",
+   "desc": "the function is a true generator"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "foreach receives an iterable"
+  }
+ ],
+ "hints": [
+  "The foreach receives the number 1 — not something it can loop over.",
+  "return exits immediately. Which keyword pauses and resumes instead?",
+  "Replace return with yield."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

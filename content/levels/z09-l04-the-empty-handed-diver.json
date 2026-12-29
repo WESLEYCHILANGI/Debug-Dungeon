@@ -1,0 +1,28 @@
+{
+ "id": "z09-l04-the-empty-handed-diver",
+ "zone": 9,
+ "order": 4,
+ "type": "bug_hunt",
+ "title": "The Empty-Handed Diver",
+ "monster": "corruptor",
+ "goal": "An empty name must be challenged: Who goes there?",
+ "brief": "Real requests arrive in superglobals like $_GET. NEVER trust them: values can be empty, missing or hostile. An empty string is falsy, so the if skips — but without an else, the code says NOTHING. Every input check needs a plan for the failing case.",
+ "code": "<?php\n// Simulated request from the surface:\n$_GET = [\"diver\" => \"\"];\nif ($_GET[\"diver\"]) {\n    echo \"Welcome, \" . $_GET[\"diver\"];\n}\n",
+ "solution": "<?php\n// Simulated request from the surface:\n$_GET = [\"diver\" => \"\"];\nif ($_GET[\"diver\"]) {\n    echo \"Welcome, \" . $_GET[\"diver\"];\n} else {\n    echo \"Who goes there?\";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Who goes there?",
+   "desc": "the empty name is challenged"
+  }
+ ],
+ "hints": [
+  "Run it: total silence. The if was false and there is no plan B.",
+  "What should happen when the diver's name is empty?",
+  "Add an else branch: echo \"Who goes there?\";"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

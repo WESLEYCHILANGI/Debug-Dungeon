@@ -1,0 +1,28 @@
+{
+ "id": "z01-l02-the-baker-s-board",
+ "zone": 1,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Baker's Board",
+ "monster": "parsey",
+ "goal": "The board must read: Bakery: fresh bread daily — open at dawn",
+ "brief": "Every PHP statement ends with a semicolon ; — it is the full stop of code. Forget one, and PHP blames the NEXT line, because that is where it finally got confused. When an error names line N, always check line N-1 too.",
+ "code": "<?php\necho \"Bakery: fresh bread daily\"\necho \" — open at dawn\";\n",
+ "solution": "<?php\necho \"Bakery: fresh bread daily\";\necho \" — open at dawn\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Bakery: fresh bread daily — open at dawn",
+   "desc": "board shows the full message"
+  }
+ ],
+ "hints": [
+  "The error mentions line 3, but the mistake was made just before that...",
+  "How does every PHP statement have to end?",
+  "Add a semicolon ; at the end of line 2."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,32 @@
+{
+ "id": "z05-l01-the-misnamed-spell",
+ "zone": 5,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Misnamed Spell",
+ "monster": "typo_twins",
+ "goal": "Summon the blade: A gleaming sword!",
+ "brief": "function forge_sword() { ... } DEFINES a spell; forge_sword() CASTS it. The name at the call site must match the definition exactly — the Typo Twins live in the single missing letter.",
+ "code": "<?php\nfunction forge_sword() {\n    return \"A gleaming sword!\";\n}\necho forge_sord();\n",
+ "solution": "<?php\nfunction forge_sword() {\n    return \"A gleaming sword!\";\n}\necho forge_sword();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "A gleaming sword!",
+   "desc": "the sword is forged"
+  },
+  {
+   "type": "no_error",
+   "desc": "the spell's name is spoken correctly"
+  }
+ ],
+ "hints": [
+  "Call to undefined function forge_sord() — but you defined one very like it.",
+  "Compare the call on line 5 with the definition on line 2, letter by letter.",
+  "The call is missing a w: it should be forge_sword()."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

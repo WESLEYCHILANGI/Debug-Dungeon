@@ -1,0 +1,28 @@
+{
+ "id": "z03-l05-the-unending-bridge",
+ "zone": 3,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Unending Bridge",
+ "monster": "loopwyrm",
+ "goal": "The bridge needs EXACTLY 7 planks, then: plank plank plank plank plank plank plank — done!",
+ "brief": "A while loop repeats as long as its condition is true. Something inside the loop must CHANGE the condition, or it never ends — the dreaded infinite loop. $planks++ adds 1 to $planks.",
+ "code": "<?php\n$planks = 0;\nwhile ($planks < 7) {\n    echo \"plank \";\n}\necho \"— done!\";\n",
+ "solution": "<?php\n$planks = 0;\nwhile ($planks < 7) {\n    echo \"plank \";\n    $planks++;\n}\necho \"— done!\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "plank plank plank plank plank plank plank — done!",
+   "desc": "exactly 7 planks, then done"
+  }
+ ],
+ "hints": [
+  "The Loopwyrm trapped it! Does $planks ever change inside the loop?",
+  "The condition $planks < 7 stays true forever because $planks stays 0.",
+  "Add $planks++; inside the loop, after the echo."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

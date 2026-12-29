@@ -1,0 +1,33 @@
+{
+ "id": "z10-l05-the-forged-seal",
+ "zone": 10,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Forged Seal",
+ "monster": "injektor",
+ "goal": "The forged token must be caught: Forged request blocked!",
+ "brief": "A CSRF token proves a request really came from YOUR form: the session holds the true token, the request carries a copy, and they must match. Compare with hash_equals() — a timing-safe comparison that doesn't leak how much of the token matched.",
+ "code": "<?php\n$_SESSION = [\"csrf\" => \"tok_88f2\"];\n$_POST = [\"action\" => \"open_gate\", \"csrf\" => \"tok_FORGED\"];\n// Only act when the request token matches the session token!\necho \"Gate action: \" . $_POST[\"action\"];\n",
+ "solution": "<?php\n$_SESSION = [\"csrf\" => \"tok_88f2\"];\n$_POST = [\"action\" => \"open_gate\", \"csrf\" => \"tok_FORGED\"];\n// Only act when the request token matches the session token!\nif (hash_equals($_SESSION[\"csrf\"], $_POST[\"csrf\"])) {\n    echo \"Gate action: \" . $_POST[\"action\"];\n} else {\n    echo \"Forged request blocked!\";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Forged request blocked!",
+   "desc": "the forgery is stopped at the seal"
+  },
+  {
+   "type": "code_contains",
+   "expected": "hash_equals",
+   "desc": "tokens are compared timing-safely"
+  }
+ ],
+ "hints": [
+  "The gate acts on ANY request — nobody checks the seal.",
+  "Compare the session token with the posted token before acting.",
+  "if (hash_equals($_SESSION[\"csrf\"], $_POST[\"csrf\"])) { act } else { echo \"Forged request blocked!\"; }"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

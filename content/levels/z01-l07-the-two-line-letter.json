@@ -1,0 +1,28 @@
+{
+ "id": "z01-l07-the-two-line-letter",
+ "zone": 1,
+ "order": 7,
+ "type": "bug_hunt",
+ "title": "The Two-Line Letter",
+ "monster": "parsey",
+ "goal": "The letter must print on TWO separate lines:\nline one\nline two",
+ "brief": "Inside DOUBLE quotes, \\n becomes a real line break. Inside SINGLE quotes it stays as the two characters \\ and n. Single quotes are literal; double quotes are magical.",
+ "code": "<?php\necho 'line one\\nline two';\n",
+ "solution": "<?php\necho \"line one\\nline two\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "line one\nline two",
+   "desc": "letter has two real lines"
+  }
+ ],
+ "hints": [
+  "Run it — the \\n is printed as text instead of starting a new line.",
+  "Which kind of quotes turn \\n into an actual line break?",
+  "Switch the single quotes to double quotes."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

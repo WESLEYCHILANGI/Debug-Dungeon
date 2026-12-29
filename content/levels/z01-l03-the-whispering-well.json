@@ -1,0 +1,23 @@
+{
+ "id": "z01-l03-the-whispering-well",
+ "zone": 1,
+ "order": 3,
+ "type": "oracle",
+ "title": "The Whispering Well",
+ "monster": "parsey",
+ "goal": "Predict what the well whispers before the water settles.",
+ "brief": "The dot . GLUES strings together (concatenation). It does not add numbers when both sides are strings — \"5\" . \"3\" is the text 5 glued to the text 3.",
+ "code": "<?php\necho \"5\" . \"3\";\n",
+ "solution": "<?php\necho \"5\" . \"3\";\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "53",
+  "8",
+  "5 . 3",
+  "5 3"
+ ],
+ "correct": 0
+}

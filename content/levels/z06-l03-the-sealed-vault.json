@@ -1,0 +1,37 @@
+{
+ "id": "z06-l03-the-sealed-vault",
+ "zone": 6,
+ "order": 3,
+ "type": "missing_rune",
+ "title": "The Sealed Vault",
+ "monster": "diamond_golem",
+ "goal": "Report the vault's gold WITHOUT making it public: 250",
+ "brief": "private properties are visible only inside their own class — that is encapsulation, and it protects the gold. The classy way in: a public GETTER method that returns the value. The wall stays; you add a window.",
+ "code": "<?php\nclass Vault {\n    private $gold = 250;\n    // add a public method coins() that returns the gold\n}\n$v = new Vault();\necho $v->coins();\n",
+ "solution": "<?php\nclass Vault {\n    private $gold = 250;\n    // add a public method coins() that returns the gold\n    public function coins() {\n        return $this->gold;\n    }\n}\n$v = new Vault();\necho $v->coins();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "250",
+   "desc": "the vault reports its gold"
+  },
+  {
+   "type": "code_contains",
+   "expected": "private",
+   "desc": "the gold stays private"
+  },
+  {
+   "type": "no_error",
+   "desc": "no access violations"
+  }
+ ],
+ "hints": [
+  "The vault needs a public method named coins() inside the class body.",
+  "A getter is: public function coins() { return $this->gold; }",
+  "Add that method inside the class — do NOT change private to public."
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

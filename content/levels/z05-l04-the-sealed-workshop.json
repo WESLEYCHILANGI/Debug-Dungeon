@@ -1,0 +1,32 @@
+{
+ "id": "z05-l04-the-sealed-workshop",
+ "zone": 5,
+ "order": 4,
+ "type": "bug_hunt",
+ "title": "The Sealed Workshop",
+ "monster": "nully",
+ "goal": "Stoke the forge from 100 to 150: it must print 150",
+ "brief": "Functions cannot see variables outside their own walls — that is SCOPE, and it is a feature. The clean fix is to PASS what the function needs as a parameter and return the result. (The global keyword exists, but it welds your code together — pass parameters instead.)",
+ "code": "<?php\n$forge_heat = 100;\nfunction stoke() {\n    return $forge_heat + 50;\n}\necho stoke();\n",
+ "solution": "<?php\n$forge_heat = 100;\nfunction stoke($heat) {\n    return $heat + 50;\n}\necho stoke($forge_heat);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "150",
+   "desc": "the forge reaches 150"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no undefined-variable warnings inside"
+  }
+ ],
+ "hints": [
+  "Inside stoke(), $forge_heat is undefined. Functions can't see outside variables.",
+  "Hand the heat to the function through its parentheses.",
+  "Give stoke a $heat parameter and call stoke($forge_heat)."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

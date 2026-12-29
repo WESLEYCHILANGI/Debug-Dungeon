@@ -1,0 +1,28 @@
+{
+ "id": "z06-l02-the-unlit-lantern",
+ "zone": 6,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Unlit Lantern",
+ "monster": "diamond_golem",
+ "goal": "The lantern must glow: The lantern glows emerald",
+ "brief": "__construct (two underscores!) is the special method PHP calls automatically at new Lantern(...). A method named plain 'construct' is just an ordinary method nobody calls — the object is built, but empty.",
+ "code": "<?php\nclass Lantern {\n    public $color = \"\";\n    public function construct($color) {\n        $this->color = $color;\n    }\n}\n$l = new Lantern(\"emerald\");\necho \"The lantern glows \" . $l->color;\n",
+ "solution": "<?php\nclass Lantern {\n    public $color = \"\";\n    public function __construct($color) {\n        $this->color = $color;\n    }\n}\n$l = new Lantern(\"emerald\");\necho \"The lantern glows \" . $l->color;\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The lantern glows emerald",
+   "desc": "the constructor lights the lantern"
+  }
+ ],
+ "hints": [
+  "new Lantern(\"emerald\") ran, but the color never arrived. Which method should catch it?",
+  "PHP only auto-calls a method with a very specific name when an object is created.",
+  "Rename construct to __construct (two leading underscores)."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

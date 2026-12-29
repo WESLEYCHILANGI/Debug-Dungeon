@@ -1,0 +1,23 @@
+{
+ "id": "z02-l05-the-mirror-of-types",
+ "zone": 2,
+ "order": 5,
+ "type": "oracle",
+ "title": "The Mirror of Types",
+ "monster": "nully",
+ "goal": "The mirror shows what == and === REALLY compare. Predict its reflection.",
+ "brief": "== compares values after 'type juggling' (0 == \"0\" is true). === also compares TYPES (0 === \"0\" is false: int vs string). Professionals reach for === by default.",
+ "code": "<?php\nvar_dump(0 == \"0\");\nvar_dump(0 === \"0\");\nvar_dump(\"1\" == \"01\");\n",
+ "solution": "<?php\nvar_dump(0 == \"0\");\nvar_dump(0 === \"0\");\nvar_dump(\"1\" == \"01\");\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "bool(true)\nbool(false)\nbool(true)",
+  "bool(true)\nbool(true)\nbool(true)",
+  "bool(false)\nbool(false)\nbool(false)",
+  "bool(true)\nbool(false)\nbool(false)"
+ ],
+ "correct": 0
+}

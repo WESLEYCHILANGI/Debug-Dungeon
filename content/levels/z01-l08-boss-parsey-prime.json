@@ -1,0 +1,28 @@
+{
+ "id": "z01-l08-boss-parsey-prime",
+ "zone": 1,
+ "order": 8,
+ "type": "boss",
+ "title": "BOSS: Parsey Prime",
+ "monster": "parsey",
+ "goal": "Restore the Village Crier! He must proclaim: Hear ye, hear ye! The market opens today. Bring your finest code!",
+ "brief": "Parsey Prime carries THREE syntax wounds in one script. Fix one, run, and the next reveals itself. Semicolons, quote pairs — everything you have learned in Echo Meadows.",
+ "code": "<?php\n// The Village Crier's proclamation — silenced by Parsey Prime!\necho \"Hear ye, hear ye! \"\necho 'The market opens today.;\necho  Bring your finest code!\";\n",
+ "solution": "<?php\n// The Village Crier's proclamation — silenced by Parsey Prime!\necho \"Hear ye, hear ye! \";\necho 'The market opens today.';\necho \" Bring your finest code!\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Hear ye, hear ye! The market opens today. Bring your finest code!",
+   "desc": "the Crier's full proclamation rings out"
+  }
+ ],
+ "hints": [
+  "There are three separate wounds. Fix the FIRST error PHP reports, run again, repeat.",
+  "Line 3 is missing its semicolon. Line 4's string never closes. Line 5's string never opens.",
+  "Line 3: add ; — Line 4: close with ' before the ; — Line 5: add \" before Bring."
+ ],
+ "xp": 100,
+ "coins": 40,
+ "choices": [],
+ "correct": -1
+}

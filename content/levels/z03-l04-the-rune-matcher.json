@@ -1,0 +1,32 @@
+{
+ "id": "z03-l04-the-rune-matcher",
+ "zone": 3,
+ "order": 4,
+ "type": "missing_rune",
+ "title": "The Rune Matcher",
+ "monster": "parsey",
+ "goal": "A water rune must glow: wave",
+ "brief": "match (PHP 8) picks a value by exact comparison: match ($x) { \"a\" => \"result\", ... }. Unlike switch it RETURNS a value and throws an UnhandledMatchError if nothing matches — so cover your cases.",
+ "code": "<?php\n$rune = \"water\";\n$element = match ($rune) {\n    \"fire\" => \"flame\",\n    // add: water => wave, earth => stone\n};\necho $element;\n",
+ "solution": "<?php\n$rune = \"water\";\n$element = match ($rune) {\n    \"fire\" => \"flame\",\n    \"water\" => \"wave\",\n    \"earth\" => \"stone\",\n};\necho $element;\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "wave",
+   "desc": "water rune glows as wave"
+  },
+  {
+   "type": "no_error",
+   "desc": "no UnhandledMatchError"
+  }
+ ],
+ "hints": [
+  "Run it: match found no arm for \"water\" and threw an error.",
+  "Each arm looks like: \"water\" => \"wave\",",
+  "Add \"water\" => \"wave\", and \"earth\" => \"stone\", inside the match."
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

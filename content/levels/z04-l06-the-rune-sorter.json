@@ -1,0 +1,32 @@
+{
+ "id": "z04-l06-the-rune-sorter",
+ "zone": 4,
+ "order": 6,
+ "type": "bug_hunt",
+ "title": "The Rune Sorter",
+ "monster": "shuffler",
+ "goal": "The runes must line up alphabetically: alpha beta gamma",
+ "brief": "sort($arr) sorts the array IN PLACE and returns only true/false. Assigning that return value back ($arr = sort($arr)) replaces your array with the boolean true — a classic. Call sort on its own line.",
+ "code": "<?php\n$runes = [\"gamma\", \"alpha\", \"beta\"];\n$runes = sort($runes);\necho implode(\" \", $runes);\n",
+ "solution": "<?php\n$runes = [\"gamma\", \"alpha\", \"beta\"];\nsort($runes);\necho implode(\" \", $runes);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "alpha beta gamma",
+   "desc": "runes stand in alphabetical order"
+  },
+  {
+   "type": "no_error",
+   "desc": "no TypeError from a boolean array"
+  }
+ ],
+ "hints": [
+  "TypeError: implode got a bool. Where did the array go?",
+  "sort() returns true, not the sorted array. It sorts the original directly.",
+  "Change line 3 to just: sort($runes);"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

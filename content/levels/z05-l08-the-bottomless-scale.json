@@ -1,0 +1,40 @@
+{
+ "id": "z05-l08-the-bottomless-scale",
+ "zone": 5,
+ "order": 8,
+ "type": "missing_rune",
+ "title": "The Bottomless Scale",
+ "monster": "fatalis",
+ "goal": "One function must weigh ANY number of ingots: total_weight(3, 4, 5) is 12",
+ "brief": "...$weights (the splat) collects every argument into one array — a VARIADIC function. array_sum adds an array up. Now one scale weighs any load, from nothing to a mountain.",
+ "code": "<?php\n// Accept ANY number of ingot weights.\nfunction total_weight() {\n    return array_sum($weights);\n}\necho total_weight(3, 4, 5);\n",
+ "solution": "<?php\n// Accept ANY number of ingot weights.\nfunction total_weight(...$weights) {\n    return array_sum($weights);\n}\necho total_weight(3, 4, 5);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "12",
+   "desc": "three ingots weigh 12"
+  },
+  {
+   "type": "function",
+   "call": "total_weight(1, 2)",
+   "expected": 3,
+   "desc": "two ingots weigh 3"
+  },
+  {
+   "type": "function",
+   "call": "total_weight()",
+   "expected": 0,
+   "desc": "an empty scale weighs 0"
+  }
+ ],
+ "hints": [
+  "$weights is undefined inside — the arguments never get collected.",
+  "The splat operator ... gathers all arguments into an array.",
+  "Change the signature to: function total_weight(...$weights)"
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

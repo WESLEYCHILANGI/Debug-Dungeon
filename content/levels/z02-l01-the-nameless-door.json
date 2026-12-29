@@ -1,0 +1,32 @@
+{
+ "id": "z02-l01-the-nameless-door",
+ "zone": 2,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Nameless Door",
+ "monster": "nully",
+ "goal": "The door must greet its owner: Welcome home, Byte!",
+ "brief": "A variable is a named box: $name = \"Byte\"; stores Byte in the box $name. Variable names are case-sensitive and must be spelled EXACTLY the same everywhere — $name and $nmae are strangers.",
+ "code": "<?php\n$name = \"Byte\";\necho \"Welcome home, \" . $nmae . \"!\";\n",
+ "solution": "<?php\n$name = \"Byte\";\necho \"Welcome home, \" . $name . \"!\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Welcome home, Byte!",
+   "desc": "door greets Byte by name"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no undefined-variable whispers"
+  }
+ ],
+ "hints": [
+  "The warning says a variable is undefined. But you DID define one on line 2...",
+  "Compare the variable on line 2 with the one on line 3, letter by letter.",
+  "$nmae is a typo — change it to $name."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

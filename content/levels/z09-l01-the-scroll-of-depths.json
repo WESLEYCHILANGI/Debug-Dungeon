@@ -1,0 +1,32 @@
+{
+ "id": "z09-l01-the-scroll-of-depths",
+ "zone": 9,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Scroll of Depths",
+ "monster": "corruptor",
+ "goal": "Read the scroll: At 120m swims the anglerfish",
+ "brief": "json_decode($json) returns an OBJECT (use ->depth); passing true as the second argument returns an ASSOCIATIVE ARRAY (use [\"depth\"]). Mixing the two access styles is a classic depth-charge.",
+ "code": "<?php\n$scroll = '{\"depth\": 120, \"creature\": \"anglerfish\"}';\n$data = json_decode($scroll);\necho \"At \" . $data[\"depth\"] . \"m swims the \" . $data[\"creature\"];\n",
+ "solution": "<?php\n$scroll = '{\"depth\": 120, \"creature\": \"anglerfish\"}';\n$data = json_decode($scroll, true);\necho \"At \" . $data[\"depth\"] . \"m swims the \" . $data[\"creature\"];\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "At 120m swims the anglerfish",
+   "desc": "the scroll is deciphered"
+  },
+  {
+   "type": "no_error",
+   "desc": "no object-as-array errors"
+  }
+ ],
+ "hints": [
+  "Error: cannot use object of type stdClass as array.",
+  "json_decode returns an object by default. You want an array — or -> access.",
+  "Pass true as the second argument: json_decode($scroll, true)"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,32 @@
+{
+ "id": "z04-l03-the-harbor-ledger",
+ "zone": 4,
+ "order": 3,
+ "type": "bug_hunt",
+ "title": "The Harbor Ledger",
+ "monster": "nully",
+ "goal": "The ledger must report: Ships in harbor: 4",
+ "brief": "Associative arrays use NAMES as keys: [\"ships\" => 4]. Ask for a key that does not exist and PHP warns you and hands back null. Keys must match exactly — \"ships\", not \"boats\".",
+ "code": "<?php\n$harbor = [\"ships\" => 4, \"docks\" => 2, \"crates\" => 90];\necho \"Ships in harbor: \" . $harbor[\"boats\"];\n",
+ "solution": "<?php\n$harbor = [\"ships\" => 4, \"docks\" => 2, \"crates\" => 90];\necho \"Ships in harbor: \" . $harbor[\"ships\"];\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Ships in harbor: 4",
+   "desc": "ledger counts the ships"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no undefined-key warnings"
+  }
+ ],
+ "hints": [
+  "The warning names the missing key. Which keys DOES the array have?",
+  "The array knows \"ships\", \"docks\" and \"crates\" — not \"boats\".",
+  "Change $harbor[\"boats\"] to $harbor[\"ships\"]."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

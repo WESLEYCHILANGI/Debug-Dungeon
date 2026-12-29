@@ -1,0 +1,32 @@
+{
+ "id": "z02-l03-the-shopkeeper-s-sum",
+ "zone": 2,
+ "order": 3,
+ "type": "bug_hunt",
+ "title": "The Shopkeeper's Sum",
+ "monster": "nully",
+ "goal": "Three apples at 5 coins each. The till must show: Total: 15 coins",
+ "brief": "Numbers do math; text does not. $quantity holds the WORD \"three\", and PHP cannot multiply by a word. Store numbers as plain digits without quotes: 3 is a number, \"three\" is a string.",
+ "code": "<?php\n$price = 5;\n$quantity = \"three\";\n$total = $price * $quantity;\necho \"Total: \" . $total . \" coins\";\n",
+ "solution": "<?php\n$price = 5;\n$quantity = 3;\n$total = $price * $quantity;\necho \"Total: \" . $total . \" coins\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Total: 15 coins",
+   "desc": "till shows the right total"
+  },
+  {
+   "type": "no_error",
+   "desc": "no TypeError at the till"
+  }
+ ],
+ "hints": [
+  "Can PHP multiply 5 by the word \"three\"?",
+  "The quantity must be a NUMBER, not text.",
+  "Change \"three\" to 3 (no quotes)."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,33 @@
+{
+ "id": "z09-l05-the-pearl-invitation",
+ "zone": 9,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Pearl Invitation",
+ "monster": "corruptor",
+ "goal": "kraken(at)deep.sea is no address — reply: That is not a real email address.",
+ "brief": "filter_var($value, FILTER_VALIDATE_EMAIL) returns the email if valid, false if not — real validation in one call. Checking only \"not empty\" lets any nonsense through; validate the SHAPE of data, not its length.",
+ "code": "<?php\n$address = \"kraken(at)deep.sea\";\nif ($address != \"\") {\n    echo \"Invitation sent to $address\";\n} else {\n    echo \"That is not a real email address.\";\n}\n",
+ "solution": "<?php\n$address = \"kraken(at)deep.sea\";\nif (filter_var($address, FILTER_VALIDATE_EMAIL)) {\n    echo \"Invitation sent to $address\";\n} else {\n    echo \"That is not a real email address.\";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "That is not a real email address.",
+   "desc": "the fake address is refused"
+  },
+  {
+   "type": "code_contains",
+   "expected": "FILTER_VALIDATE_EMAIL",
+   "desc": "real validation is used"
+  }
+ ],
+ "hints": [
+  "'Not empty' is not the same as 'is an email'. The kraken slipped through.",
+  "PHP has a built-in validator for emails: filter_var with a specific filter.",
+  "Use filter_var($address, FILTER_VALIDATE_EMAIL) as the condition."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

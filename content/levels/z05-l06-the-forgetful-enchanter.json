@@ -1,0 +1,32 @@
+{
+ "id": "z05-l06-the-forgetful-enchanter",
+ "zone": 5,
+ "order": 6,
+ "type": "bug_hunt",
+ "title": "The Forgetful Enchanter",
+ "monster": "nully",
+ "goal": "Enchant 5 power with a bonus of 10: the amulet must print 15",
+ "brief": "An anonymous function has its own scope too: to use an outside variable it must CAPTURE it with use ($var). (Arrow functions fn() => ... capture automatically — that's their superpower.)",
+ "code": "<?php\n$bonus = 10;\n$enchant = function ($power) {\n    return $power + $bonus;\n};\necho $enchant(5);\n",
+ "solution": "<?php\n$bonus = 10;\n$enchant = function ($power) use ($bonus) {\n    return $power + $bonus;\n};\necho $enchant(5);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "15",
+   "desc": "the amulet holds 15 power"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "the bonus is properly captured"
+  }
+ ],
+ "hints": [
+  "Inside the closure, $bonus is undefined — closures don't see outside variables.",
+  "Closures must explicitly capture: function ($x) use ($outside) { ... }",
+  "Add use ($bonus) after the parameter list (or rewrite as fn($power) => $power + $bonus)."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

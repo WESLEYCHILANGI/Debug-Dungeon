@@ -1,0 +1,34 @@
+{
+ "id": "z05-l03-the-half-spoken-greeting",
+ "zone": 5,
+ "order": 3,
+ "type": "bug_hunt",
+ "title": "The Half-Spoken Greeting",
+ "monster": "fatalis",
+ "goal": "greet(\"Byte\") alone must work, defaulting the title to Apprentice: Hail, Apprentice Byte!",
+ "brief": "Parameters can have DEFAULT values: function greet($name, $title = \"Apprentice\") makes $title optional. Without a default, calling with too few arguments is a fatal ArgumentCountError.",
+ "code": "<?php\nfunction greet($name, $title) {\n    return \"Hail, $title $name!\";\n}\necho greet(\"Byte\");\n",
+ "solution": "<?php\nfunction greet($name, $title = \"Apprentice\") {\n    return \"Hail, $title $name!\";\n}\necho greet(\"Byte\");\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Hail, Apprentice Byte!",
+   "desc": "one-argument greeting works"
+  },
+  {
+   "type": "function",
+   "call": "greet(\"Ada\", \"Master\")",
+   "expected": "Hail, Master Ada!",
+   "desc": "explicit titles still win"
+  }
+ ],
+ "hints": [
+  "ArgumentCountError: the function demands two arguments, the call gives one.",
+  "Make $title optional by giving it a default value in the signature.",
+  "Change the signature to: function greet($name, $title = \"Apprentice\")"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

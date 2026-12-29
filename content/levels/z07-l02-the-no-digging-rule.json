@@ -1,0 +1,34 @@
+{
+ "id": "z07-l02-the-no-digging-rule",
+ "zone": 7,
+ "order": 2,
+ "type": "missing_rune",
+ "title": "The No-Digging Rule",
+ "monster": "stormcaller",
+ "goal": "climb(120) must work; climb(-5) must throw an InvalidArgumentException.",
+ "brief": "Good functions REFUSE bad input loudly instead of computing nonsense quietly. Validate first, throw early: throw new InvalidArgumentException(\"reason\");",
+ "code": "<?php\nfunction climb($meters) {\n    // negative meters means digging. Throw an\n    // InvalidArgumentException(\"No digging!\") for $meters < 0.\n    return \"Climbed $meters m\";\n}\necho climb(120);\n",
+ "solution": "<?php\nfunction climb($meters) {\n    // negative meters means digging. Throw an\n    // InvalidArgumentException(\"No digging!\") for $meters < 0.\n    if ($meters < 0) {\n        throw new InvalidArgumentException(\"No digging!\");\n    }\n    return \"Climbed $meters m\";\n}\necho climb(120);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Climbed 120 m",
+   "desc": "honest climbing still works"
+  },
+  {
+   "type": "throws",
+   "call": "climb(-5)",
+   "exception": "InvalidArgumentException",
+   "desc": "digging is loudly refused"
+  }
+ ],
+ "hints": [
+  "Add a guard at the TOP of the function, before the return.",
+  "if ($meters < 0) { throw ... }",
+  "if ($meters < 0) { throw new InvalidArgumentException(\"No digging!\"); }"
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

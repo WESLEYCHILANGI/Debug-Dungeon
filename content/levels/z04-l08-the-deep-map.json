@@ -1,0 +1,32 @@
+{
+ "id": "z04-l08-the-deep-map",
+ "zone": 4,
+ "order": 8,
+ "type": "bug_hunt",
+ "title": "The Deep Map",
+ "monster": "shuffler",
+ "goal": "X marks the spot: The treasure lies at the rock",
+ "brief": "Arrays can hold arrays. $map[1] is the second ROW (itself an array); $map[1][0] is that row's first cell. Echoing a whole array prints just 'Array' and a warning — you must index all the way down to a value.",
+ "code": "<?php\n$map = [\n    [\"sand\", \"palm\"],\n    [\"rock\", \"cave\"],\n];\necho \"The treasure lies at the \" . $map[1];\n",
+ "solution": "<?php\n$map = [\n    [\"sand\", \"palm\"],\n    [\"rock\", \"cave\"],\n];\necho \"The treasure lies at the \" . $map[1][0];\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The treasure lies at the rock",
+   "desc": "the treasure's true location"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no array-to-string conversion"
+  }
+ ],
+ "hints": [
+  "The map printed the word 'Array'. $map[1] is a whole row, not one square.",
+  "You need TWO indexes: row, then column.",
+  "Use $map[1][0] — second row, first cell."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

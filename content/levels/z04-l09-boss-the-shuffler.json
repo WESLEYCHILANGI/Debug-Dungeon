@@ -1,0 +1,28 @@
+{
+ "id": "z04-l09-boss-the-shuffler",
+ "zone": 4,
+ "order": 9,
+ "type": "boss",
+ "title": "BOSS: The Shuffler",
+ "monster": "shuffler",
+ "goal": "Restore the supply list: anchor, compass, rope, sail",
+ "brief": "The Shuffler stuffed the list with junk and reversed your filter! array_filter KEEPS items where the callback returns true. The fn arrow function fn($s) => ... is a tiny one-line function. Keep everything that is NOT junk, sort it, join it.",
+ "code": "<?php\n// 1) remove every \"junk\" entry\n// 2) sort alphabetically\n// 3) join with \", \"\n$supplies = [\"rope\", \"junk\", \"anchor\", \"junk\", \"sail\", \"compass\"];\n$clean = array_filter($supplies, fn($s) => $s == \"junk\");\nsort($clean);\necho implode(\", \", $clean);\n",
+ "solution": "<?php\n// 1) remove every \"junk\" entry\n// 2) sort alphabetically\n// 3) join with \", \"\n$supplies = [\"rope\", \"junk\", \"anchor\", \"junk\", \"sail\", \"compass\"];\n$clean = array_filter($supplies, fn($s) => $s != \"junk\");\nsort($clean);\necho implode(\", \", $clean);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "anchor, compass, rope, sail",
+   "desc": "supply list restored, junk gone"
+  }
+ ],
+ "hints": [
+  "Run it — the 'clean' list is ALL junk. The filter keeps what matches...",
+  "array_filter keeps items where the condition is TRUE. Yours is true for junk.",
+  "Flip == to != in the filter callback."
+ ],
+ "xp": 110,
+ "coins": 45,
+ "choices": [],
+ "correct": -1
+}

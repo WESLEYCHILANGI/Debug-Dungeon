@@ -1,0 +1,41 @@
+{
+ "id": "z12-l08-final-boss-the-great-parse-error",
+ "zone": 12,
+ "order": 8,
+ "type": "boss",
+ "title": "FINAL BOSS: The Great Parse Error",
+ "monster": "parse_error_prime",
+ "goal": "Reboot Serverland. Five corruptions — expected output:\nServerland reboot sequence / Citizens: 341 / ALERT: wrong gate code / lamp lamp lamp lamp lamp / Archive: sealed / Reboot complete. Hello, Serverland!",
+ "brief": "This is the script that broke the world — five corruptions, one from each era of your journey: a syntax wound, a phantom variable, an assignment posing as a comparison, a loop that never ends, and an archive query wide open to injection (bind the request; a corrupted year matches nothing, and an empty archive prints 'sealed'). Fix them all. Reboot the world.",
+ "code": "<?php\n// ======== SERVERLAND CORE BOOT SCRIPT ========\necho \"Serverland reboot sequence\\n\"\n\n$population = 341;\necho \"Citizens: \" . $poplation . \"\\n\";\n\n$gate_code = \"3-theta\";\nif ($gate_code = \"9-omega\") {\n    echo \"Gates verified\\n\";\n} else {\n    echo \"ALERT: wrong gate code\\n\";\n}\n\n$lit = 0;\nwhile ($lit < 5) {\n    echo \"lamp \";\n}\n$lit++;\necho \"\\n\";\n\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE archives (year INT, entry TEXT)\");\n$db->exec(\"INSERT INTO archives VALUES (801, 'the founding'),\n           (944, 'the great parse error')\");\n$wanted = \"944' OR year = '801\";\n$stmt = $db->query(\"SELECT entry FROM archives\n    WHERE year = '$wanted'\");\n$entries = $stmt->fetchAll(PDO::FETCH_COLUMN);\necho \"Archive: \" . implode(\" & \", $entries) . \"\\n\";\necho \"Reboot complete. Hello, Serverland!\";\n",
+ "solution": "<?php\n// ======== SERVERLAND CORE BOOT SCRIPT ========\necho \"Serverland reboot sequence\\n\";\n\n$population = 341;\necho \"Citizens: \" . $population . \"\\n\";\n\n$gate_code = \"3-theta\";\nif ($gate_code == \"9-omega\") {\n    echo \"Gates verified\\n\";\n} else {\n    echo \"ALERT: wrong gate code\\n\";\n}\n\n$lit = 0;\nwhile ($lit < 5) {\n    echo \"lamp \";\n    $lit++;\n}\necho \"\\n\";\n\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE archives (year INT, entry TEXT)\");\n$db->exec(\"INSERT INTO archives VALUES (801, 'the founding'),\n           (944, 'the great parse error')\");\n$wanted = \"944' OR year = '801\";\n$stmt = $db->prepare(\"SELECT entry FROM archives WHERE year = ?\");\n$stmt->execute([$wanted]);\n$entries = $stmt->fetchAll(PDO::FETCH_COLUMN);\necho \"Archive: \" . ($entries ? implode(\" & \", $entries) : \"sealed\")\n    . \"\\n\";\necho \"Reboot complete. Hello, Serverland!\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Serverland reboot sequence\nCitizens: 341\nALERT: wrong gate code\nlamp lamp lamp lamp lamp\nArchive: sealed\nReboot complete. Hello, Serverland!",
+   "desc": "the world reboots, line for line"
+  },
+  {
+   "type": "code_contains",
+   "expected": "prepare",
+   "desc": "the archive query is prepared"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "not one phantom remains"
+  },
+  {
+   "type": "no_error",
+   "desc": "a clean boot"
+  }
+ ],
+ "hints": [
+  "Work top to bottom, one corruption at a time. First: a missing semicolon on the very first echo.",
+  "Then: $poplation is a phantom; the gate uses = instead of ==; the lamp loop never increments ($lit++ sits OUTSIDE).",
+  "Finally: prepare the archive query with a ? placeholder, execute([$wanted]), and print 'sealed' when no entries match: ($entries ? implode(\" & \", $entries) : \"sealed\")"
+ ],
+ "xp": 200,
+ "coins": 100,
+ "choices": [],
+ "correct": -1
+}

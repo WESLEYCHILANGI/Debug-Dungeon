@@ -1,0 +1,40 @@
+{
+ "id": "z12-l02-the-potion-factory",
+ "zone": 12,
+ "order": 2,
+ "type": "missing_rune",
+ "title": "The Potion Factory",
+ "monster": "parse_error_prime",
+ "goal": "The factory brews on demand: potion_factory(\"speed\") makes feet blur.",
+ "brief": "The FACTORY pattern: one function owns the messy 'which class do I build?' decision, and everyone else just asks for what they want by name. Unknown requests should fail loudly — throw a ValueError.",
+ "code": "<?php\ninterface Potion {\n    public function effect(): string;\n}\nclass HealingPotion implements Potion {\n    public function effect(): string {\n        return \"wounds close\";\n    }\n}\nclass SpeedPotion implements Potion {\n    public function effect(): string {\n        return \"feet blur\";\n    }\n}\nfunction potion_factory(string $kind): Potion {\n    // return the right potion for \"healing\" / \"speed\";\n    // throw new ValueError(\"Unknown potion\") otherwise\n}\necho potion_factory(\"speed\")->effect();\n",
+ "solution": "<?php\ninterface Potion {\n    public function effect(): string;\n}\nclass HealingPotion implements Potion {\n    public function effect(): string {\n        return \"wounds close\";\n    }\n}\nclass SpeedPotion implements Potion {\n    public function effect(): string {\n        return \"feet blur\";\n    }\n}\nfunction potion_factory(string $kind): Potion {\n    return match ($kind) {\n        \"healing\" => new HealingPotion(),\n        \"speed\" => new SpeedPotion(),\n        default => throw new ValueError(\"Unknown potion\"),\n    };\n}\necho potion_factory(\"speed\")->effect();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "feet blur",
+   "desc": "the speed potion is brewed"
+  },
+  {
+   "type": "function",
+   "call": "potion_factory(\"healing\")->effect()",
+   "expected": "wounds close",
+   "desc": "the healing potion works too"
+  },
+  {
+   "type": "throws",
+   "call": "potion_factory(\"mud\")",
+   "exception": "ValueError",
+   "desc": "unknown brews are refused"
+  }
+ ],
+ "hints": [
+  "The factory body is empty — decide by $kind which potion to new up.",
+  "match ($kind) { ... } maps each name to a new object; default can throw.",
+  "return match ($kind) { \"healing\" => new HealingPotion(), \"speed\" => new SpeedPotion(), default => throw new ValueError(\"Unknown potion\") };"
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

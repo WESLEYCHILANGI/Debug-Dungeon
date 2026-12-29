@@ -1,0 +1,32 @@
+{
+ "id": "z02-l02-the-impatient-lantern",
+ "zone": 2,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Impatient Lantern",
+ "monster": "nully",
+ "goal": "The lantern must report: The lantern burns at 90%",
+ "brief": "PHP reads top to bottom. You cannot use a variable BEFORE the line that gives it a value — at that moment the box does not exist yet.",
+ "code": "<?php\necho \"The lantern burns at \" . $brightness . \"%\";\n$brightness = 90;\n",
+ "solution": "<?php\n$brightness = 90;\necho \"The lantern burns at \" . $brightness . \"%\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The lantern burns at 90%",
+   "desc": "lantern reports 90%"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no undefined-variable whispers"
+  }
+ ],
+ "hints": [
+  "On line 2, does $brightness exist yet?",
+  "PHP runs line 2 before line 3. The value arrives too late.",
+  "Swap the two lines: assign $brightness first, then echo."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

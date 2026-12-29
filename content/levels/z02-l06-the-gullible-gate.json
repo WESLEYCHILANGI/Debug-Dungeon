@@ -1,0 +1,33 @@
+{
+ "id": "z02-l06-the-gullible-gate",
+ "zone": 2,
+ "order": 6,
+ "type": "bug_hunt",
+ "title": "The Gullible Gate",
+ "monster": "nully",
+ "goal": "The password is wrong, so the gate must say: The gate stays shut.",
+ "brief": "A single = ASSIGNS a value; == COMPARES values. Inside an if, writing $guess = \"...\" quietly replaces the guess and is always truthy — the oldest trap in programming. The gate believes everyone.",
+ "code": "<?php\n$guess = \"wrong-word\";\nif ($guess = \"open-sesame\") {\n    echo \"The gate swings open!\";\n} else {\n    echo \"The gate stays shut.\";\n}\n",
+ "solution": "<?php\n$guess = \"wrong-word\";\nif ($guess == \"open-sesame\") {\n    echo \"The gate swings open!\";\n} else {\n    echo \"The gate stays shut.\";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The gate stays shut.",
+   "desc": "wrong password is rejected"
+  },
+  {
+   "type": "code_contains",
+   "expected": "==",
+   "desc": "the gate COMPARES instead of assigning"
+  }
+ ],
+ "hints": [
+  "The guess is wrong-word, yet the gate opens. Look at the if condition.",
+  "Count the equals signs on line 3. Assignment or comparison?",
+  "Change = to == (or ===) in the condition."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

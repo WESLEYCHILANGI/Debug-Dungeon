@@ -1,0 +1,28 @@
+{
+ "id": "z09-l02-the-coral-report",
+ "zone": 9,
+ "order": 2,
+ "type": "missing_rune",
+ "title": "The Coral Report",
+ "monster": "corruptor",
+ "goal": "Pack the report into JSON, exactly: {\"reef\":\"north\",\"health\":87}",
+ "brief": "json_encode turns a PHP array into JSON text: associative keys become object fields. [\"reef\" => \"north\", \"health\" => 87] is all it takes — the encoder handles quotes, braces and commas.",
+ "code": "<?php\n// Build the report array so the JSON matches the goal:\n$report = [];\necho json_encode($report);\n",
+ "solution": "<?php\n// Build the report array so the JSON matches the goal:\n$report = [\"reef\" => \"north\", \"health\" => 87];\necho json_encode($report);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "{\"reef\":\"north\",\"health\":87}",
+   "desc": "the report is perfectly packed"
+  }
+ ],
+ "hints": [
+  "Fill the array with two key => value pairs.",
+  "Keys are strings; health is a NUMBER (no quotes on 87).",
+  "$report = [\"reef\" => \"north\", \"health\" => 87];"
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

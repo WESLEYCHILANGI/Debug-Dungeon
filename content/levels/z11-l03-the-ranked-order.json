@@ -1,0 +1,32 @@
+{
+ "id": "z11-l03-the-ranked-order",
+ "zone": 11,
+ "order": 3,
+ "type": "bug_hunt",
+ "title": "The Ranked Order",
+ "monster": "fatalis",
+ "goal": "Print the rank's inner value: Rank: master",
+ "brief": "A backed enum (enum Rank: string) gives each case a value. The case itself (Rank::Master) is an OBJECT — to get the string inside, read ->value. Enums replace loose 'magic strings' with named, typo-proof cases.",
+ "code": "<?php\nenum Rank: string {\n    case Novice = \"novice\";\n    case Master = \"master\";\n}\nfunction title(Rank $r): string {\n    return \"Rank: \" . $r;\n}\necho title(Rank::Master);\n",
+ "solution": "<?php\nenum Rank: string {\n    case Novice = \"novice\";\n    case Master = \"master\";\n}\nfunction title(Rank $r): string {\n    return \"Rank: \" . $r->value;\n}\necho title(Rank::Master);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Rank: master",
+   "desc": "the enum's backing value is read"
+  },
+  {
+   "type": "no_error",
+   "desc": "no enum-to-string errors"
+  }
+ ],
+ "hints": [
+  "Error: object of class Rank could not be converted to string.",
+  "The enum case is an object carrying its string inside.",
+  "Concatenate $r->value instead of $r."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

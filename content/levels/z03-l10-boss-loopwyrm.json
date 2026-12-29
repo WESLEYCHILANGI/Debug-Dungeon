@@ -1,0 +1,28 @@
+{
+ "id": "z03-l10-boss-loopwyrm",
+ "zone": 3,
+ "order": 10,
+ "type": "boss",
+ "title": "BOSS: Loopwyrm",
+ "monster": "loopwyrm",
+ "goal": "Escape all three chambers. Expected trail: 1 2 3 3 2 1 steps: 5",
+ "brief": "The Loopwyrm coils through three chambers, each with a loop that never ends. Chamber 1 forgets to count. Chamber 2 counts the wrong way. Chamber 3 confuses continue with break. Slay all three.",
+ "code": "<?php\n// CHAMBER 1: count up 1 2 3\n$i = 1;\nwhile ($i <= 3) {\n    echo $i . \" \";\n}\n// CHAMBER 2: count down 3 2 1\nfor ($j = 3; $j >= 1; $j++) {\n    echo $j . \" \";\n}\n// CHAMBER 3: walk exactly 5 steps, then STOP\n$steps = 0;\nwhile (true) {\n    $steps++;\n    if ($steps >= 5) {\n        continue;\n    }\n}\necho \"steps: \" . $steps;\n",
+ "solution": "<?php\n// CHAMBER 1: count up 1 2 3\n$i = 1;\nwhile ($i <= 3) {\n    echo $i . \" \";\n    $i++;\n}\n// CHAMBER 2: count down 3 2 1\nfor ($j = 3; $j >= 1; $j--) {\n    echo $j . \" \";\n}\n// CHAMBER 3: walk exactly 5 steps, then STOP\n$steps = 0;\nwhile (true) {\n    $steps++;\n    if ($steps >= 5) {\n        break;\n    }\n}\necho \"steps: \" . $steps;\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "1 2 3 3 2 1 steps: 5",
+   "desc": "all three chambers escaped"
+  }
+ ],
+ "hints": [
+  "Fix the chambers one at a time. Chamber 1: does $i ever grow?",
+  "Chamber 2: $j++ moves AWAY from 1. Which operator counts down?",
+  "Chamber 3: continue restarts the loop — break escapes it. Add $i++; use $j--; swap continue for break."
+ ],
+ "xp": 110,
+ "coins": 45,
+ "choices": [],
+ "correct": -1
+}

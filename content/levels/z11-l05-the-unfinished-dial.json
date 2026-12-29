@@ -1,0 +1,37 @@
+{
+ "id": "z11-l05-the-unfinished-dial",
+ "zone": 11,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Unfinished Dial",
+ "monster": "fatalis",
+ "goal": "A signal of 7 must read: high",
+ "brief": "match throws an UnhandledMatchError when no arm fits — unlike switch, it never silently does nothing. That strictness is a gift: cover your cases, and add a default arm for everything else.",
+ "code": "<?php\n$signal = 7;\n// 1-3: low   4-6: mid   7-9: high   else: unknown\n$band = match ($signal) {\n    1, 2, 3 => \"low\",\n    4, 5, 6 => \"mid\",\n};\necho $band;\n",
+ "solution": "<?php\n$signal = 7;\n// 1-3: low   4-6: mid   7-9: high   else: unknown\n$band = match ($signal) {\n    1, 2, 3 => \"low\",\n    4, 5, 6 => \"mid\",\n    7, 8, 9 => \"high\",\n    default => \"unknown\",\n};\necho $band;\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "high",
+   "desc": "7 reads as high"
+  },
+  {
+   "type": "code_contains",
+   "expected": "default",
+   "desc": "a default arm covers the unknown"
+  },
+  {
+   "type": "no_error",
+   "desc": "no UnhandledMatchError"
+  }
+ ],
+ "hints": [
+  "UnhandledMatchError: 7 fits no arm on the dial.",
+  "Add the missing 7, 8, 9 arm — and a default for everything else.",
+  "Add: 7, 8, 9 => \"high\", and default => \"unknown\","
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

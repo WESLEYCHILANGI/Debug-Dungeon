@@ -1,0 +1,42 @@
+{
+ "id": "z09-l08-boss-the-corruptor",
+ "zone": 9,
+ "order": 8,
+ "type": "boss",
+ "title": "BOSS: The Corruptor",
+ "monster": "corruptor",
+ "goal": "The fee ledger is destroyed, so the transfer MUST fail as a whole — balances untouched: Ola: 80, Rin: 20",
+ "brief": "The Corruptor's favorite meal: a transfer that debits Ola, then dies before crediting anyone — money annihilated. A TRANSACTION makes steps all-or-nothing: beginTransaction(), then commit() on success, rollBack() in the catch. You cannot repair the fees table — make the failure SAFE instead.",
+ "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE accounts (name TEXT, shells INT)\");\n$db->exec(\"INSERT INTO accounts VALUES ('Ola', 80), ('Rin', 20)\");\n\n// Transfer 50 shells from Ola to Rin, logging a fee.\n// (The fees table was destroyed by the Corruptor!)\n$db->exec(\"UPDATE accounts SET shells = shells - 50\n           WHERE name = 'Ola'\");\n$db->exec(\"INSERT INTO fees (amount) VALUES (1)\");\n$db->exec(\"UPDATE accounts SET shells = shells + 50\n           WHERE name = 'Rin'\");\n\n$rows = $db->query(\"SELECT name, shells FROM accounts\")->fetchAll();\n$out = [];\nforeach ($rows as $r) {\n    $out[] = $r[\"name\"] . \": \" . $r[\"shells\"];\n}\necho implode(\", \", $out);\n",
+ "solution": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE accounts (name TEXT, shells INT)\");\n$db->exec(\"INSERT INTO accounts VALUES ('Ola', 80), ('Rin', 20)\");\n\n// Transfer 50 shells from Ola to Rin, logging a fee.\n// (The fees table was destroyed by the Corruptor!)\ntry {\n    $db->beginTransaction();\n    $db->exec(\"UPDATE accounts SET shells = shells - 50\n               WHERE name = 'Ola'\");\n    $db->exec(\"INSERT INTO fees (amount) VALUES (1)\");\n    $db->exec(\"UPDATE accounts SET shells = shells + 50\n               WHERE name = 'Rin'\");\n    $db->commit();\n} catch (PDOException $e) {\n    $db->rollBack();\n}\n\n$rows = $db->query(\"SELECT name, shells FROM accounts\")->fetchAll();\n$out = [];\nforeach ($rows as $r) {\n    $out[] = $r[\"name\"] . \": \" . $r[\"shells\"];\n}\necho implode(\", \", $out);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Ola: 80, Rin: 20",
+   "desc": "the failed transfer changed NOTHING"
+  },
+  {
+   "type": "code_contains",
+   "expected": "beginTransaction",
+   "desc": "a transaction guards the steps"
+  },
+  {
+   "type": "code_contains",
+   "expected": "rollBack",
+   "desc": "failure rolls everything back"
+  },
+  {
+   "type": "no_error",
+   "desc": "the failure is handled, not fatal"
+  }
+ ],
+ "hints": [
+  "Without protection, Ola loses 50 shells and the script dies at the fees table.",
+  "Wrap the three steps: beginTransaction() before, commit() after, and a try/catch whose catch calls rollBack().",
+  "try { $db->beginTransaction(); ...3 execs...; $db->commit(); } catch (PDOException $e) { $db->rollBack(); }"
+ ],
+ "xp": 130,
+ "coins": 55,
+ "choices": [],
+ "correct": -1
+}

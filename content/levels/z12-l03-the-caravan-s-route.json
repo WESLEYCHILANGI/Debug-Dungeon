@@ -1,0 +1,28 @@
+{
+ "id": "z12-l03-the-caravan-s-route",
+ "zone": 12,
+ "order": 3,
+ "type": "bug_hunt",
+ "title": "The Caravan's Route",
+ "monster": "parse_error_prime",
+ "goal": "The caravan must FLY: eagle flight to summit",
+ "brief": "The STRATEGY pattern: behavior is a value you pass in, so changing HOW something works means swapping one argument — no class surgery. Both routes exist; the caravan was simply handed the slow one.",
+ "code": "<?php\nclass Caravan {\n    public function __construct(private $route) {}\n    public function travel(): string {\n        return ($this->route)(\"summit\");\n    }\n}\n$safe = fn($dest) => \"slow road to $dest\";\n$fast = fn($dest) => \"eagle flight to $dest\";\n$c = new Caravan($safe);\necho $c->travel();\n",
+ "solution": "<?php\nclass Caravan {\n    public function __construct(private $route) {}\n    public function travel(): string {\n        return ($this->route)(\"summit\");\n    }\n}\n$safe = fn($dest) => \"slow road to $dest\";\n$fast = fn($dest) => \"eagle flight to $dest\";\n$c = new Caravan($fast);\necho $c->travel();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "eagle flight to summit",
+   "desc": "the fast strategy is in use"
+  }
+ ],
+ "hints": [
+  "Both strategies are defined. Which one gets handed to the caravan?",
+  "The constructor call decides the behavior.",
+  "Pass $fast instead of $safe: new Caravan($fast)"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

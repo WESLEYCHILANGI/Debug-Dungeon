@@ -1,0 +1,28 @@
+{
+ "id": "z02-l04-the-unsung-hero",
+ "zone": 2,
+ "order": 4,
+ "type": "bug_hunt",
+ "title": "The Unsung Hero",
+ "monster": "nully",
+ "goal": "The bard must sing: The hero Byte arrives!",
+ "brief": "Double-quoted strings INTERPOLATE: \"$hero\" becomes the variable's value. Single quotes print $hero literally, dollar sign and all. Choose quotes deliberately.",
+ "code": "<?php\n$hero = \"Byte\";\necho 'The hero $hero arrives!';\n",
+ "solution": "<?php\n$hero = \"Byte\";\necho \"The hero $hero arrives!\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The hero Byte arrives!",
+   "desc": "the bard names the hero"
+  }
+ ],
+ "hints": [
+  "Run it — the bard literally sings the words dollar-hero.",
+  "Which quotes replace $hero with its value?",
+  "Switch the song from single quotes to double quotes."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,23 @@
+{
+ "id": "z04-l07-the-key-keeper",
+ "zone": 4,
+ "order": 7,
+ "type": "oracle",
+ "title": "The Key Keeper",
+ "monster": "shuffler",
+ "goal": "Predict the Key Keeper's two answers.",
+ "brief": "in_array(needle, haystack) answers true/false: is the value in there? array_search returns the KEY where it was found (or false). Remember: positions count from 0.",
+ "code": "<?php\n$keys = [\"iron\", \"silver\", \"gold\"];\nvar_dump(in_array(\"silver\", $keys));\necho array_search(\"gold\", $keys);\n",
+ "solution": "<?php\n$keys = [\"iron\", \"silver\", \"gold\"];\nvar_dump(in_array(\"silver\", $keys));\necho array_search(\"gold\", $keys);\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "bool(true)\n2",
+  "bool(true)\n3",
+  "bool(false)\n2",
+  "silver\ngold"
+ ],
+ "correct": 0
+}

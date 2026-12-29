@@ -1,0 +1,32 @@
+{
+ "id": "z07-l01-the-unguarded-gate",
+ "zone": 7,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Unguarded Gate",
+ "monster": "stormcaller",
+ "goal": "Catch the failure and keep the camp alive: Blocked: Wrong key! The camp is safe.",
+ "brief": "throw hurls an Exception up the call stack; if NOBODY catches it, the whole script dies on the spot. try { risky() } catch (Exception $e) { ... } is the safety net — $e->getMessage() holds the reason.",
+ "code": "<?php\nfunction open_gate($key) {\n    if ($key != \"storm-key\") {\n        throw new Exception(\"Wrong key!\");\n    }\n    return \"The gate opens.\";\n}\necho open_gate(\"rusty-key\");\necho \" The camp is safe.\";\n",
+ "solution": "<?php\nfunction open_gate($key) {\n    if ($key != \"storm-key\") {\n        throw new Exception(\"Wrong key!\");\n    }\n    return \"The gate opens.\";\n}\ntry {\n    echo open_gate(\"rusty-key\");\n} catch (Exception $e) {\n    echo \"Blocked: \" . $e->getMessage();\n}\necho \" The camp is safe.\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Blocked: Wrong key! The camp is safe.",
+   "desc": "the failure is caught, the camp survives"
+  },
+  {
+   "type": "no_error",
+   "desc": "no uncaught exception escapes"
+  }
+ ],
+ "hints": [
+  "The exception kills the script before the camp line ever runs.",
+  "Wrap the risky call in try { ... } catch (Exception $e) { ... }",
+  "In the catch, echo \"Blocked: \" . $e->getMessage(); — keep the last echo outside."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

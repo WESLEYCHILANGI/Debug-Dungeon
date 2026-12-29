@@ -1,0 +1,23 @@
+{
+ "id": "z06-l07-the-echoing-hall",
+ "zone": 6,
+ "order": 7,
+ "type": "oracle",
+ "title": "The Echoing Hall",
+ "monster": "diamond_golem",
+ "goal": "A FireSpell is cast in the hall. Predict its full incantation.",
+ "brief": "A child class can OVERRIDE a parent method — and still invoke the original with parent::method(). Trace the call: which cast() runs first, and what does it call?",
+ "code": "<?php\nclass Spell {\n    public function cast() {\n        return \"spark\";\n    }\n}\nclass FireSpell extends Spell {\n    public function cast() {\n        return \"flame \" . parent::cast();\n    }\n}\n$s = new FireSpell();\necho $s->cast();\n",
+ "solution": "<?php\nclass Spell {\n    public function cast() {\n        return \"spark\";\n    }\n}\nclass FireSpell extends Spell {\n    public function cast() {\n        return \"flame \" . parent::cast();\n    }\n}\n$s = new FireSpell();\necho $s->cast();\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "flame spark",
+  "spark",
+  "flame",
+  "spark flame"
+ ],
+ "correct": 0
+}

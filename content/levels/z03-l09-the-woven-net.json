@@ -1,0 +1,28 @@
+{
+ "id": "z03-l09-the-woven-net",
+ "zone": 3,
+ "order": 9,
+ "type": "missing_rune",
+ "title": "The Woven Net",
+ "monster": "loopwyrm",
+ "goal": "Weave a 3x3 net — three lines, each with three stars:\n***\n***\n***",
+ "brief": "Loops can nest: an OUTER loop for rows, an INNER loop for what happens inside each row. The inner loop runs completely for every single pass of the outer one.",
+ "code": "<?php\n// Weave three rows of three stars each.\nfor ($row = 0; $row < 3; $row++) {\n    // inner loop: print *** one star at a time\n    echo \"\\n\";\n}\n",
+ "solution": "<?php\n// Weave three rows of three stars each.\nfor ($row = 0; $row < 3; $row++) {\n    for ($col = 0; $col < 3; $col++) {\n        echo \"*\";\n    }\n    echo \"\\n\";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "***\n***\n***",
+   "desc": "a perfect 3x3 net"
+  }
+ ],
+ "hints": [
+  "You need a second for loop INSIDE the first, before the \\n.",
+  "The inner loop prints echo \"*\"; three times.",
+  "Add: for ($col = 0; $col < 3; $col++) { echo \"*\"; } inside the row loop."
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

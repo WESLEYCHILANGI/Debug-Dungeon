@@ -1,0 +1,23 @@
+{
+ "id": "z11-l06-the-null-safe-scout",
+ "zone": 11,
+ "order": 6,
+ "type": "oracle",
+ "title": "The Null-Safe Scout",
+ "monster": "nully",
+ "goal": "Predict the scout report, both halves.",
+ "brief": "?-> calls a method only if the left side is NOT null (otherwise the whole expression is null), and ?? supplies a fallback for null. strtoupper(...) with the (...) syntax turns a function into a first-class callable you can pass around.",
+ "code": "<?php\nclass Scout {\n    public ?Scout $next = null;\n    public function name(): string {\n        return \"scout\";\n    }\n}\n$a = new Scout();\necho $a->next?->name() ?? \"end of chain\";\n$names = array_map(strtoupper(...), [\"wind\", \"peak\"]);\necho \" | \" . implode(\",\", $names);\n",
+ "solution": "<?php\nclass Scout {\n    public ?Scout $next = null;\n    public function name(): string {\n        return \"scout\";\n    }\n}\n$a = new Scout();\necho $a->next?->name() ?? \"end of chain\";\n$names = array_map(strtoupper(...), [\"wind\", \"peak\"]);\necho \" | \" . implode(\",\", $names);\n",
+ "tests": [],
+ "hints": [],
+ "xp": 35,
+ "coins": 12,
+ "choices": [
+  "end of chain | WIND,PEAK",
+  "scout | WIND,PEAK",
+  "end of chain | wind,peak",
+  "null | WIND,PEAK"
+ ],
+ "correct": 0
+}

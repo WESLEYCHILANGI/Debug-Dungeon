@@ -1,0 +1,28 @@
+{
+ "id": "z01-l01-the-silent-sign",
+ "zone": 1,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Silent Sign",
+ "monster": "parsey",
+ "goal": "The village sign must read: Welcome to Echo Meadows!",
+ "brief": "PHP code lives between <?php tags. echo prints text. Text (a \"string\") must start and end with the SAME kind of quote: \"double\" or 'single'. Mixing them confuses PHP completely.",
+ "code": "<?php\n// The village sign should greet travellers.\necho \"Welcome to Echo Meadows!';\n",
+ "solution": "<?php\n// The village sign should greet travellers.\necho \"Welcome to Echo Meadows!\";\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Welcome to Echo Meadows!",
+   "desc": "sign shows the greeting"
+  }
+ ],
+ "hints": [
+  "Look very closely at the two quote marks around the text. Are they the same kind?",
+  "The string starts with a double quote \" but ends with a single quote '.",
+  "Change the final ' to \" so the string opens and closes with double quotes."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,32 @@
+{
+ "id": "z07-l05-the-deaf-forecaster",
+ "zone": 7,
+ "order": 5,
+ "type": "bug_hunt",
+ "title": "The Deaf Forecaster",
+ "monster": "stormcaller",
+ "goal": "forecast(\"gale\") is not a number — the station must report: Reading problem: Not a number",
+ "brief": "One try can have MULTIPLE catch blocks, each listening for a different exception type — PHP picks the first that matches. Catch precisely: a net for ValueError does nothing when a TypeError flies by.",
+ "code": "<?php\nfunction forecast($data) {\n    if ($data === \"\") {\n        throw new ValueError(\"Empty scroll\");\n    }\n    if (!is_numeric($data)) {\n        throw new TypeError(\"Not a number\");\n    }\n    return \"Wind speed: $data\";\n}\ntry {\n    echo forecast(\"gale\");\n} catch (ValueError $e) {\n    echo \"Scroll problem: \" . $e->getMessage();\n}\n",
+ "solution": "<?php\nfunction forecast($data) {\n    if ($data === \"\") {\n        throw new ValueError(\"Empty scroll\");\n    }\n    if (!is_numeric($data)) {\n        throw new TypeError(\"Not a number\");\n    }\n    return \"Wind speed: $data\";\n}\ntry {\n    echo forecast(\"gale\");\n} catch (ValueError $e) {\n    echo \"Scroll problem: \" . $e->getMessage();\n} catch (TypeError $e) {\n    echo \"Reading problem: \" . $e->getMessage();\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "Reading problem: Not a number",
+   "desc": "the TypeError is caught and reported"
+  },
+  {
+   "type": "no_error",
+   "desc": "nothing escapes the station"
+  }
+ ],
+ "hints": [
+  "forecast(\"gale\") throws a TypeError — but the only catch listens for ValueError.",
+  "Add a SECOND catch block after the first.",
+  "catch (TypeError $e) { echo \"Reading problem: \" . $e->getMessage(); }"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

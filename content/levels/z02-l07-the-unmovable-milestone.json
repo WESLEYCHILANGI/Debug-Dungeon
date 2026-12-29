@@ -1,0 +1,28 @@
+{
+ "id": "z02-l07-the-unmovable-milestone",
+ "zone": 2,
+ "order": 7,
+ "type": "bug_hunt",
+ "title": "The Unmovable Milestone",
+ "monster": "parsey",
+ "goal": "The milestone must read: You are in Variable Valley",
+ "brief": "A const is carved in stone: it gets a value ONCE and can never be reassigned. That is its whole point — trying to change it is an error.",
+ "code": "<?php\nconst VILLAGE = \"Variable Valley\";\nVILLAGE = \"Somewhere Else\";\necho \"You are in \" . VILLAGE;\n",
+ "solution": "<?php\nconst VILLAGE = \"Variable Valley\";\necho \"You are in \" . VILLAGE;\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "You are in Variable Valley",
+   "desc": "milestone names the valley"
+  }
+ ],
+ "hints": [
+  "Someone tried to move the milestone on line 3. Can constants be reassigned?",
+  "Constants cannot be changed after they are defined.",
+  "Delete line 3 entirely."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

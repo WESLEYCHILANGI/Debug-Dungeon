@@ -1,0 +1,17 @@
+# build artifacts
+/build/
+/dist/
+/installer/Output/
+*.spec.bak
+
+# vendored runtime (regenerate with tools/vendor_php.py)
+/vendor/
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# game save (in case anyone runs from the repo)
+.debugdungeon/

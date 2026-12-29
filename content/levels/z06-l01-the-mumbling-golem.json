@@ -1,0 +1,32 @@
+{
+ "id": "z06-l01-the-mumbling-golem",
+ "zone": 6,
+ "order": 1,
+ "type": "bug_hunt",
+ "title": "The Mumbling Golem",
+ "monster": "diamond_golem",
+ "goal": "The golem must introduce itself: I am Clay",
+ "brief": "A class is a blueprint; an object is one thing built from it. INSIDE a method, the object refers to its own properties as $this->name — plain $name would be a brand-new local variable, empty and unrelated.",
+ "code": "<?php\nclass Golem {\n    public $name = \"Clay\";\n    public function speak() {\n        return \"I am \" . $name;\n    }\n}\n$g = new Golem();\necho $g->speak();\n",
+ "solution": "<?php\nclass Golem {\n    public $name = \"Clay\";\n    public function speak() {\n        return \"I am \" . $this->name;\n    }\n}\n$g = new Golem();\necho $g->speak();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "I am Clay",
+   "desc": "the golem speaks its name"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "no undefined-variable mumbles"
+  }
+ ],
+ "hints": [
+  "Inside speak(), $name is undefined — but the class clearly has a name...",
+  "How does a method refer to ITS OWN object's properties?",
+  "Use $this->name instead of $name."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,32 @@
+{
+ "id": "z04-l02-the-cargo-manifest",
+ "zone": 4,
+ "order": 2,
+ "type": "bug_hunt",
+ "title": "The Cargo Manifest",
+ "monster": "off_by_wan",
+ "goal": "List all cargo, nothing more: rope lantern map",
+ "brief": "count($arr) returns HOW MANY items an array has — but the last valid index is count-1. Looping with <= count walks one step off the pier. Off-By-Wan's favorite trick.",
+ "code": "<?php\n$cargo = [\"rope\", \"lantern\", \"map\"];\nfor ($i = 0; $i <= count($cargo); $i++) {\n    echo $cargo[$i] . \" \";\n}\n",
+ "solution": "<?php\n$cargo = [\"rope\", \"lantern\", \"map\"];\nfor ($i = 0; $i < count($cargo); $i++) {\n    echo $cargo[$i] . \" \";\n}\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "rope lantern map",
+   "desc": "the manifest lists exactly the cargo"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "nobody reaches for a box that isn't there"
+  }
+ ],
+ "hints": [
+  "A warning: Undefined array key 3. But the array has keys 0, 1, 2...",
+  "count($cargo) is 3, but the last box is number 2.",
+  "Use < instead of <= in the loop condition."
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

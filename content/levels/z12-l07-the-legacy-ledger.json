@@ -1,0 +1,39 @@
+{
+ "id": "z12-l07-the-legacy-ledger",
+ "zone": 12,
+ "order": 7,
+ "type": "bug_hunt",
+ "title": "The Legacy Ledger",
+ "monster": "parse_error_prime",
+ "goal": "Refactor the tax scroll: correct answers (55 220), no global state.",
+ "brief": "Legacy code smell #1: the global keyword, welding a function to outside state. Refactor: make the rate a PARAMETER with a default. Smell #2: the formula forgot to divide by 100. Fix the math, cut the weld — same output shape, honest insides.",
+ "code": "<?php\n$rate = 10;\nfunction tax($price) {\n    global $rate;\n    return $price + $price * $rate;\n}\necho tax(50) . \" \" . tax(200);\n",
+ "solution": "<?php\nfunction tax($price, $rate = 10) {\n    return $price + $price * $rate / 100;\n}\necho tax(50) . \" \" . tax(200);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "55 220",
+   "desc": "both taxed prices are correct"
+  },
+  {
+   "type": "code_not_contains",
+   "expected": "global",
+   "desc": "the global weld is cut"
+  },
+  {
+   "type": "function",
+   "call": "tax(100)",
+   "expected": 110,
+   "desc": "tax(100) is 110 — the formula generalizes"
+  }
+ ],
+ "hints": [
+  "tax(50) gives 550 — the rate is applied as x10, not 10 percent.",
+  "Divide by 100 in the formula. Then remove global by passing the rate in.",
+  "function tax($price, $rate = 10) { return $price + $price * $rate / 100; }"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}

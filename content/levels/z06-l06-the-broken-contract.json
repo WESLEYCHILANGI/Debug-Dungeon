@@ -1,0 +1,32 @@
+{
+ "id": "z06-l06-the-broken-contract",
+ "zone": 6,
+ "order": 6,
+ "type": "missing_rune",
+ "title": "The Broken Contract",
+ "monster": "diamond_golem",
+ "goal": "Honor the Repairable contract. The bridge must say: The bridge mends itself!",
+ "brief": "An interface is a signed CONTRACT: any class that implements it MUST provide every listed method, with matching signatures. Break the contract and PHP refuses to even load the class.",
+ "code": "<?php\ninterface Repairable {\n    public function repair(): string;\n}\nclass Bridge implements Repairable {\n    // the contract demands a repair() method...\n}\n$b = new Bridge();\necho $b->repair();\n",
+ "solution": "<?php\ninterface Repairable {\n    public function repair(): string;\n}\nclass Bridge implements Repairable {\n    // the contract demands a repair() method...\n    public function repair(): string {\n        return \"The bridge mends itself!\";\n    }\n}\n$b = new Bridge();\necho $b->repair();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "The bridge mends itself!",
+   "desc": "the contract is honored"
+  },
+  {
+   "type": "no_error",
+   "desc": "the class loads cleanly"
+  }
+ ],
+ "hints": [
+  "Fatal error: Bridge must implement repair(). The interface is a promise.",
+  "Write the method with the EXACT signature the interface declares.",
+  "Add: public function repair(): string { return \"The bridge mends itself!\"; }"
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,42 @@
+{
+ "id": "z05-l09-boss-fatalis",
+ "zone": 5,
+ "order": 9,
+ "type": "boss",
+ "title": "BOSS: Fatalis",
+ "monster": "fatalis",
+ "goal": "Follow the Trace Rope to the true wound. The parcel must read: [FRAGILE!]",
+ "brief": "Fatalis strikes deep in a call chain: deliver → package → stamp → engrave. The error ERUPTS at the top frame, but it was BORN where the wrong-shaped value was used. Read the chain bottom-up: engrave() treats its label as an array — but what is actually passed all the way down?",
+ "code": "<?php\n// deliver() -> package() -> stamp() -> engrave()\nfunction engrave($label) {\n    return strtoupper($label[\"text\"]);\n}\nfunction stamp($label) {\n    return engrave($label) . \"!\";\n}\nfunction package($label) {\n    return \"[\" . stamp($label) . \"]\";\n}\nfunction deliver() {\n    return package(\"fragile\");\n}\necho deliver();\n",
+ "solution": "<?php\n// deliver() -> package() -> stamp() -> engrave()\nfunction engrave($label) {\n    return strtoupper($label);\n}\nfunction stamp($label) {\n    return engrave($label) . \"!\";\n}\nfunction package($label) {\n    return \"[\" . stamp($label) . \"]\";\n}\nfunction deliver() {\n    return package(\"fragile\");\n}\necho deliver();\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "[FRAGILE!]",
+   "desc": "the parcel is stamped and delivered"
+  },
+  {
+   "type": "function",
+   "call": "deliver()",
+   "expected": "[FRAGILE!]",
+   "desc": "deliver() returns the finished parcel"
+  },
+  {
+   "type": "no_error",
+   "desc": "Fatalis is slain — clean run"
+  },
+  {
+   "type": "no_warnings",
+   "desc": "not even a scratch remains"
+  }
+ ],
+ "hints": [
+  "The label travels: deliver passes \"fragile\" (a string) down the whole chain.",
+  "engrave() does $label[\"text\"] — treating a plain string like an array.",
+  "Fix engrave(): return strtoupper($label); — the label IS the text."
+ ],
+ "xp": 120,
+ "coins": 50,
+ "choices": [],
+ "correct": -1
+}

@@ -1,0 +1,28 @@
+{
+ "id": "z02-l08-dump-vision",
+ "zone": 2,
+ "order": 8,
+ "type": "missing_rune",
+ "title": "Dump Vision",
+ "monster": "nully",
+ "goal": "Reveal $mystery's true form. The pedestal must show: int(49)",
+ "brief": "var_dump() is your Dump Vision: it reveals a value's TYPE and contents. Note the twist: \"42\" is a string, but + forces it into a number, so \"42\" + 7 becomes the integer 49. var_dump proves it.",
+ "code": "<?php\n$mystery = \"42\" + 7;\n// Cast Dump Vision on $mystery (one line):\n",
+ "solution": "<?php\n$mystery = \"42\" + 7;\n// Cast Dump Vision on $mystery (one line):\nvar_dump($mystery);\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "int(49)",
+   "desc": "the mystery's true type is revealed"
+  }
+ ],
+ "hints": [
+  "The spell is a function: it takes the variable in parentheses.",
+  "var_dump(...) prints a value's type and contents.",
+  "Write: var_dump($mystery);"
+ ],
+ "xp": 45,
+ "coins": 18,
+ "choices": [],
+ "correct": -1
+}

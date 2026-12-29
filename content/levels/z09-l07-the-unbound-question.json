@@ -1,0 +1,32 @@
+{
+ "id": "z09-l07-the-unbound-question",
+ "zone": 9,
+ "order": 7,
+ "type": "bug_hunt",
+ "title": "The Unbound Question",
+ "monster": "corruptor",
+ "goal": "Find the deep dwellers: viperfish, gulper",
+ "brief": "A prepared statement has PLACEHOLDERS (:min) that execute() must fill: $stmt->execute([\"min\" => $min]). Preparing without binding is asking a question with a blank where the number goes.",
+ "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE fish (name TEXT, depth INT)\");\n$db->exec(\"INSERT INTO fish VALUES ('sunfish', 20),\n           ('viperfish', 900), ('gulper', 1400)\");\n$min = 500;\n$stmt = $db->prepare(\"SELECT name FROM fish WHERE depth >= :min\");\n$stmt->execute();\necho implode(\", \", $stmt->fetchAll(PDO::FETCH_COLUMN));\n",
+ "solution": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$db->exec(\"CREATE TABLE fish (name TEXT, depth INT)\");\n$db->exec(\"INSERT INTO fish VALUES ('sunfish', 20),\n           ('viperfish', 900), ('gulper', 1400)\");\n$min = 500;\n$stmt = $db->prepare(\"SELECT name FROM fish WHERE depth >= :min\");\n$stmt->execute([\"min\" => $min]);\necho implode(\", \", $stmt->fetchAll(PDO::FETCH_COLUMN));\n",
+ "tests": [
+  {
+   "type": "output",
+   "expected": "viperfish, gulper",
+   "desc": "only the deep dwellers surface"
+  },
+  {
+   "type": "no_error",
+   "desc": "the placeholder is bound"
+  }
+ ],
+ "hints": [
+  "The statement has a :min placeholder that never received a value.",
+  "execute() accepts an array of placeholder values.",
+  "$stmt->execute([\"min\" => $min]);"
+ ],
+ "xp": 40,
+ "coins": 15,
+ "choices": [],
+ "correct": -1
+}
